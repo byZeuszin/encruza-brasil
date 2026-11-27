@@ -434,6 +434,27 @@
   .shipping-reward { margin:10px 20px 0; padding:10px 12px; background:#edf6ee; color:#245b36; border-radius:5px; font-size:.83rem; }
   .shipping-reward progress { display:block; width:100%; height:6px; margin-top:7px; accent-color:var(--buy); }
   #shipping[hidden] { display:none; }
+  #product { width:min(870px,100% - 24px); border-radius:14px; background:#fff; }
+  #product .detail { align-items:start; gap:clamp(18px,4vw,36px); }
+  #product-image { border-radius:8px; }
+  #product .detail h2 { font-size:clamp(1.25rem,3vw,1.85rem); letter-spacing:-.035em; }
+  .product-pricing { display:flex; flex-wrap:wrap; align-items:baseline; gap:0 10px; margin:10px 0 15px; }
+  #product .product-pricing p { margin:0; }
+  .product-sizes { border:0; margin:0 0 16px; padding:0; }
+  .product-sizes legend { font-size:.88rem; font-weight:650; margin-bottom:6px; }
+  .size-options { display:flex; flex-wrap:wrap; gap:8px; }
+  #product .size-options label { margin:0; position:relative; }
+  .size-options input { position:absolute; inset:0; margin:0; width:100%; height:100%; opacity:0; cursor:pointer; }
+  .size-options span { min-width:44px; min-height:44px; display:grid; place-items:center; border:1px solid #126344; border-radius:50%; font-size:.85rem; }
+  .size-options input:checked + span { background:#126344; color:#fff; }
+  .size-options input:focus-visible + span { outline:2px solid #181514; outline-offset:3px; }
+  .size-guide { margin:0 0 16px; font-size:.82rem; }
+  .size-guide summary { cursor:pointer; color:#126344; width:fit-content; text-decoration:underline; }
+  #product .size-guide p { margin:7px 0 0; }
+  #product #add-bag { min-height:52px; border-radius:8px; }
+  .product-delivery { margin:12px 0 0; padding:10px 12px; border-radius:6px; background:#f2f6f3; font-size:.8rem; }
+  #product .detail .product-delivery { margin:12px 0 0; }
+  #product .detail #product-description { font-size:.88rem; margin:14px 0 0; }
 </style>
 <meta name="robots" content="noindex, nofollow">
 </head>
@@ -565,13 +586,23 @@
     <img id="product-image" alt="">
     <div>
       <h2 id="product-name"></h2>
-      <p id="product-price" class="price"></p>
-      <span class="installments">Até 3× sem juros</span>
-      <p id="product-description"></p>
-      <label>Tamanho de demonstração
-        <select id="product-size"><option>P</option><option selected>M</option><option>G</option><option>GG</option></select>
-      </label>
+      <div class="product-pricing">
+        <p id="product-price" class="price"></p>
+        <span class="installments">Até 3× sem juros</span>
+      </div>
+      <fieldset class="product-sizes">
+        <legend>Tamanho</legend>
+        <div class="size-options">
+          <label><input type="radio" name="product-size" value="P"><span>P</span></label>
+          <label><input type="radio" name="product-size" value="M" checked><span>M</span></label>
+          <label><input type="radio" name="product-size" value="G"><span>G</span></label>
+          <label><input type="radio" name="product-size" value="GG"><span>GG</span></label>
+        </div>
+      </fieldset>
+      <details class="size-guide"><summary>Guia de medidas</summary><p id="size-guide-copy"></p></details>
       <button id="add-bag" class="button" type="button">Adicionar à sacola</button>
+      <p class="product-delivery">Frete de R$ 10 · grátis a partir de 4 camisetas</p>
+      <p id="product-description"></p>
     </div>
   </div>
 </dialog>
@@ -637,7 +668,7 @@
   const dialog = document.querySelector('#product');
   const bagDialog = document.querySelector('#bag');
   const bagItems = document.querySelector('#bag-items');
-  const selectedSize = document.querySelector('#product-size');
+  const sizeGuide = dialog.querySelector('.size-guide');
   const shipping = document.querySelector('#shipping');
   const shippingResult = document.querySelector('#shipping-result');
   const payment = document.querySelector('#payment');
@@ -681,7 +712,11 @@
 
   function openProduct(product) {
     selectedProduct = product;
-    selectedSize.value = 'M';
+    dialog.querySelector('[name="product-size"][value="M"]').checked = true;
+    sizeGuide.open = false;
+    document.querySelector('#size-guide-copy').textContent = product.type === 'Calças'
+      ? 'Em uma calça que veste bem, meça a largura da cintura com a peça estendida e o comprimento do cós à barra. Confirme as medidas com a Encruza.'
+      : 'Em uma camiseta que veste bem, meça de axila a axila e do ponto mais alto do ombro até a barra. Confirme as medidas com a Encruza.';
     const photo = document.querySelector('#product-image');
     photo.src = product.image;
     photo.alt = product.name + ' no corpo';
@@ -799,7 +834,7 @@
     document.querySelector('#newsletter-result').textContent = 'Cadastro em demonstração. Seu e-mail não foi enviado.';
   });
   document.querySelector('#add-bag').addEventListener('click', () => {
-    const size = selectedSize.value;
+    const size = dialog.querySelector('[name="product-size"]:checked').value;
     const existing = bag.find(item => item.product === selectedProduct && item.size === size);
     if (existing) existing.quantity += 1;
     else bag.push({product:selectedProduct,size,quantity:1});
