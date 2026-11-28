@@ -3,91 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Algodão Oversized | Encruza Brasil</title>
-  <meta name="description" content="Conheça a coleção Algodão Oversized da Encruza Brasil e consulte as estampas disponíveis.">
-  <link rel="icon" type="image/png" href="encruza-logo.png">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap">
-  <style>
-    * { box-sizing:border-box; }
-    body { margin:0; background:#faf8f4; color:#1c1b1e; font:16px/1.55 Inter,system-ui,sans-serif; }
-    a { color:inherit; }
-    a:focus-visible { outline:3px solid #dc625f; outline-offset:3px; }
-    .wrap { width:min(calc(100% - 36px),1100px); margin-inline:auto; }
-    header { background:#1c1b1e; color:#f5f0ea; }
-    header .wrap { min-height:76px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
-    header img { display:block; width:clamp(110px,24vw,180px); height:auto; }
-    .collection-heading { padding-top:clamp(24px,4vw,44px); }
-    .collection-heading a { font-size:.875rem; }
-    h1,h2 { font-family:Montserrat,Inter,sans-serif; line-height:1.13; }
-    h1 { margin:12px 0; font-size:clamp(32px,6vw,64px); letter-spacing:-.04em; }
-    h2 { font-size:clamp(24px,4vw,36px); margin:0 0 12px; }
-    p { margin:0; max-width:58ch; }
-    .collection-nav { display:flex; flex-wrap:wrap; gap:8px; margin-block:24px; }
-    .collection-nav a,.contact { min-height:44px; display:inline-flex; align-items:center; padding:8px 16px; text-decoration:none; font-weight:600; }
-    .collection-nav a { border:1px solid #d8d3ce; border-radius:999px; }
-    .collection-nav a:hover,.collection-nav a[aria-current] { background:#1c1b1e; color:#f5f0ea; border-color:#1c1b1e; }
-    .feature { display:grid; grid-template-columns:minmax(0,360px) minmax(0,1fr); gap:clamp(20px,5vw,64px); align-items:center; padding-bottom:48px; }
-    .feature.no-photo { grid-template-columns:1fr; }
-    .feature figure { margin:0; }
-    .feature img { display:block; width:100%; aspect-ratio:4/5; object-fit:cover; border-radius:8px; }
-    figcaption { margin-top:8px; font-size:.85rem; color:#6b6b70; }
-    .contact { margin-top:20px; background:#b80f0a; color:#f5f0ea; border-radius:6px; }
-    .contact:hover { background:#8f0b07; }
-    @media(max-width:640px) { .feature { grid-template-columns:1fr; } }
-  </style>
+  <meta http-equiv="refresh" content="0; url=./?categoria=Oversized#catalogo">
+  <title>Oversized | Encruza Brasil</title>
 </head>
 <body>
-  <header>
-    <div class="wrap">
-      <a href="./" aria-label="Encruza Brasil, início"><img src="encruzasite.png" alt="Encruza" width="2000" height="350"></a>
-      <a href="./">Voltar à loja</a>
-    </div>
-  </header>
-  <main>
-    <section class="wrap collection-heading" aria-labelledby="collection-title">
-        <a href="algodao-oversized.html">Algodão</a>
-        <h1 id="collection-title">Oversized</h1>
-        <p id="collection-intro">Camisetas de algodão com modelagem ampla e estampas inspiradas nos Orixás e nas Entidades.</p>
-    </section>
-    <div class="wrap">
-      <nav class="collection-nav" aria-label="Estampas da coleção">
-        <a href="algodao-oversized.html" aria-current="page">Todas</a>
-        <a href="algodao-oversized.html?colecao=orixas">Orixás</a>
-        <a href="algodao-oversized.html?colecao=entidades">Entidades</a>
-        <a href="algodao-oversized.html?colecao=pombagiras">Pombagiras</a>
-      </nav>
-      <section class="feature" aria-labelledby="models-title">
-        <figure>
-          <img src="Encruza - Oversized Preta - Costas - Modelo Feminina.png" alt="Modelo de costas com camiseta oversized preta e estampa de Pombagira" width="800" height="1000">
-          <figcaption>Foto da campanha Algodão Oversized.</figcaption>
-        </figure>
-        <div>
-          <h2 id="models-title">Consulte os modelos</h2>
-          <p>Fale com a Encruza para conferir as estampas disponíveis, os tamanhos e os valores.</p>
-          <a id="collection-contact" class="contact" href="https://wa.me/5534992005211?text=Ol%C3%A1%21%20Quero%20ver%20a%20cole%C3%A7%C3%A3o%20Algod%C3%A3o%20Oversized.">Consultar pelo WhatsApp</a>
-        </div>
-      </section>
-    </div>
-  </main>
-  <script>
-    const collections = new Map([
-      ['orixas', { title:'Orixás', intro:'Estampas inspiradas nos Orixás em camisetas de modelagem ampla.', showPhoto:false }],
-      ['entidades', { title:'Entidades', intro:'Camisetas oversized com estampas inspiradas nas Entidades.', showPhoto:true }],
-      ['pombagiras', { title:'Pombagiras', intro:'Estampas de Pombagiras na coleção de camisetas oversized.', showPhoto:true }]
-    ]);
-    const slug = new URLSearchParams(location.search).get('colecao');
-    const collection = collections.get(slug);
-    if (collection) {
-      document.title = collection.title + ' | Algodão Oversized · Encruza Brasil';
-      document.querySelector('#collection-title').textContent = collection.title;
-      document.querySelector('#collection-intro').textContent = collection.intro;
-      document.querySelector('.collection-nav [aria-current]').removeAttribute('aria-current');
-      document.querySelector('.collection-nav a[href$="?colecao=' + slug + '"]').setAttribute('aria-current','page');
-      document.querySelector('.feature figure').hidden = !collection.showPhoto;
-      document.querySelector('.feature').classList.toggle('no-photo',!collection.showPhoto);
-      document.querySelector('#collection-contact').href = 'https://wa.me/5534992005211?text='
-        + encodeURIComponent('Olá! Quero ver os modelos de ' + collection.title + ' da coleção Algodão Oversized.');
-    }
-  </script>
+  <p><a href="./?categoria=Oversized#catalogo">Abrir a coleção Oversized</a></p>
 </body>
 </html>

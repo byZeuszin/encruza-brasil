@@ -517,9 +517,10 @@
   header .store-nav a:hover { color:var(--cor-texto-claro); }
   header .store-nav a[href$="#terreiros"] { background:var(--cor-destaque); padding-inline:12px; border-radius:var(--raio); }
   header .store-nav a[href$="#terreiros"]:hover { background:var(--cor-destaque-hover); }
+  .cotton-nav-item { display:inline-flex; align-items:center; flex:none; }
   .oversized-menu-trigger {
-    display:inline-flex; align-items:center; gap:7px; flex:none; min-height:44px;
-    padding:0 4px; background:none; color:inherit; border:0; font:500 15px var(--fonte-texto); cursor:pointer;
+    display:inline-grid; place-items:center; width:44px; min-height:44px;
+    padding:0; background:none; color:inherit; border:0; cursor:pointer;
   }
   .oversized-menu-trigger svg { flex:none; }
   #oversized-menu {
@@ -706,10 +707,12 @@
     <a href="./">Início</a>
     <a href="#catalogo" data-category="Conjuntos">Conjuntos</a>
     <a href="#catalogo" data-category="Camisetas">Camisas</a>
-    <button id="oversized-trigger" class="oversized-menu-trigger" type="button" popovertarget="oversized-menu">
-      Algodão
+    <span class="cotton-nav-item">
+      <a href="#catalogo" data-category="Algodão">Algodão</a>
+      <button class="oversized-menu-trigger" type="button" popovertarget="oversized-menu" aria-label="Subcategorias de Algodão">
       <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m2 4 4 4 4-4"/></svg>
-    </button>
+      </button>
+    </span>
     <a href="#catalogo" data-category="Calças">Calças</a>
     <a href="#catalogo" data-category="Bandeira">Bandeira</a>
     <a href="#terreiros">Personalize</a>
@@ -738,7 +741,7 @@
 <nav id="oversized-menu" popover aria-label="Subcategorias de Algodão">
   <div class="oversized-menu-layout">
     <h2>Algodão</h2>
-    <a href="algodao-oversized.html">Oversized</a>
+    <a href="#catalogo" data-category="Oversized">Oversized</a>
   </div>
 </nav>
 <main>
@@ -1056,6 +1059,8 @@
   const catalogIntros = {
     Conjuntos: 'Camisa e calça para vestir juntas.',
     Camisetas: 'Camisetas para o dia a dia e para a gira.',
+    'Algodão': 'Camisetas de algodão com estampas inspiradas nos Orixás e nas Entidades.',
+    Oversized: 'Camisetas de algodão com modelagem ampla.',
     'Calças': 'Calças para o terreiro e para o dia a dia.',
     'Orixás': 'Estampas inspiradas nos Orixás e nos símbolos que os representam.',
     Entidades: 'Estampas inspiradas nas Entidades e nos elementos que as identificam.',
@@ -1069,6 +1074,9 @@
     ])
   );
   categoryPhotos.set('Camisetas','Encruza - Cacurucaia Roxa - Feed.png');
+  const oversizedPhoto = 'Encruza - Oversized Preta - Costas - Modelo Feminina.png';
+  categoryPhotos.set('Algodão',oversizedPhoto);
+  categoryPhotos.set('Oversized',oversizedPhoto);
   const catalogTitle = document.querySelector('#catalog-title');
   const defaultCatalogTitle = catalogTitle.textContent;
   const defaultCatalogIntro = catalogIntro.textContent;
@@ -1307,6 +1315,7 @@
     const visible = products.filter(product => {
       const name = normalize(product.name);
       if (!normalize(productTitle(product)).includes(term)) return false;
+      if (category === 'Algodão') return product.type === 'Algodão' || product.type === 'Oversized';
       if (!group) return !category || product.type === category;
       if (product.type !== 'Camisetas') return false;
       if (category === 'Ankara') return name.includes('ankara') && (!selectedGroup || selectedGroup[1].test(name));
@@ -1431,6 +1440,7 @@
     link.addEventListener('click', event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
+      if (link.closest('#oversized-menu')) oversizedMenu.hidePopover();
       if (location.href !== link.href) history.pushState(null,'',link.href);
       search.value = '';
       readCatalogLocation();
