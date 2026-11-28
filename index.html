@@ -3,7 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Encruza Brasil | Camisetas e calças de axé</title>
+<title>Encruza Brasil | Roupas de Umbanda e Kimbanda</title>
+<meta name="description" content="Camisetas, calças e peças personalizadas para terreiros, com estampas de Orixás e Entidades.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://encruza-brasil.vercel.app/">
+<meta property="og:title" content="Encruza Brasil | Vista a fé que te move">
+<meta property="og:description" content="Estampas de Orixás e Entidades e camisetas personalizadas para o seu terreiro.">
+<meta property="og:image" content="https://encruza-brasil.vercel.app/Encruza%20-%20Oversized%20Preta%20-%20Costas%20-%20Modelo%20Feminina.png">
+<meta property="og:image:alt" content="Modelo veste uma camiseta oversized da Encruza com estampa nas costas.">
 <link rel="icon" type="image/png" href="encruza-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -598,6 +606,13 @@
   .catalog-intro { margin:8px 0 0; color:var(--cor-texto-suave); }
   .about-store { padding-block:40px; }
   .about-store p { max-width:62ch; margin:12px 0 0; }
+  .store-faq { padding-block:0 44px; }
+  .store-faq h2 { margin-bottom:12px; }
+  .store-faq details { border-bottom:1px solid var(--cor-borda); }
+  .store-faq summary { padding-block:12px; cursor:pointer; font-weight:600; }
+  .store-faq p { max-width:68ch; margin:0 0 14px; }
+  .store-faq a,.bag-policy a { text-decoration:underline; }
+  .bag-policy { margin:8px 0 0; font-size:.85rem; }
   footer .footer-brand .brand img { width:148px; height:auto; border-radius:0; }
   .catalog-personalized { margin-top:30px; padding:18px 0; border-top:1px solid var(--cor-borda); color:var(--cor-texto-suave); }
   .catalog-personalized a { color:var(--cor-destaque-hover); text-decoration:underline; text-underline-offset:3px; font-weight:650; }
@@ -755,6 +770,33 @@
     <h2 id="about-title">Sobre a Encruza</h2>
     <p>A Encruza é uma marca da VTX Brasil, dedicada a roupas de Umbanda e Kimbanda e a peças personalizadas para terreiros. Criamos estampas com respeito aos Orixás e às Entidades para quem leva a fé para a gira e para o dia a dia.</p>
   </section>
+  <section class="wrap store-faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">Perguntas frequentes</h2>
+    <details>
+      <summary>Como escolho meu tamanho?</summary>
+      <p>Abra o Guia de medidas no produto e compare com uma peça sua que veste bem. As medidas variam conforme a modelagem.</p>
+    </details>
+    <details>
+      <summary>Qual é o prazo de entrega?</summary>
+      <p>O prazo depende do CEP e da disponibilidade da peça. Confirme a previsão com a Encruza antes de fechar o pedido. <a href="envio-e-entrega.html">Consulte as condições de envio</a>.</p>
+    </details>
+    <details>
+      <summary>Como solicito uma troca ou devolução?</summary>
+      <p>Fale com a Encruza pelo WhatsApp e informe o número do pedido. <a href="trocas-e-devolucoes.html">Veja os prazos e as condições de troca</a>.</p>
+    </details>
+    <details>
+      <summary>Como faço para personalizar camisetas para meu terreiro?</summary>
+      <p>Envie a ideia da estampa e a quantidade aproximada pelo WhatsApp. O mínimo de peças e o prazo são combinados no orçamento. <a href="#terreiros">Veja como funciona a personalização</a>.</p>
+    </details>
+    <details>
+      <summary>Como posso pagar?</summary>
+      <p>O checkout do site está em demonstração. <a href="https://wa.me/5534992005211">Consulte as formas de pagamento no WhatsApp</a>.</p>
+    </details>
+    <details>
+      <summary>Como acompanho meu pedido?</summary>
+      <p>Tenha o número do pedido em mãos e <a href="https://wa.me/5534992005211">consulte o andamento pelo WhatsApp</a>.</p>
+    </details>
+  </section>
 </main>
 <footer>
   <section class="wrap footer-news" aria-labelledby="newsletter-title">
@@ -873,6 +915,7 @@
   <p id="bag-total" class="bag-subtotal bag-total" hidden><span>Total com frete</span><output></output></p>
   <button id="payment" type="button" class="button checkout" disabled>Finalizar compra</button>
   <p id="payment-result" class="checkout-note" role="status">Digite seu CEP para ver o frete. Checkout em demonstração.</p>
+  <p class="bag-policy"><a href="trocas-e-devolucoes.html">Consultar trocas e devoluções</a></p>
   </div>
 </dialog>
 <template id="bag-line">
