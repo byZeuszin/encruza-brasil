@@ -585,6 +585,12 @@
   }
   @media(prefers-reduced-motion:reduce) { #products .product-close { transition:none; } }
   @media(max-width:420px) { #products .price { font-size:16px; } }
+  .browse .category-grid { grid-template-columns:repeat(5,minmax(0,136px)); }
+  .subcategory-filter { display:inline-flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:12px; font-size:.88rem; }
+  .subcategory-filter[hidden] { display:none; }
+  .subcategory-filter select { max-width:100%; font:inherit; border-radius:6px; }
+  .reset-category { margin-inline-end:14px; }
+  .catalog-contact { color:var(--cor-destaque-hover); text-decoration:underline; }
 </style>
 <meta name="robots" content="noindex, nofollow">
 </head>
@@ -599,6 +605,7 @@
     <a href="#catalogo" data-category="Calças">Calças</a>
     <a href="#catalogo" data-category="Orixás">Orixás</a>
     <a href="#catalogo" data-category="Entidades">Entidades</a>
+    <a href="#catalogo" data-category="Ankara">Ankara</a>
     <a href="#terreiros">Para terreiros</a>
   
 </nav>
@@ -634,12 +641,16 @@
       <a class="category-tile" href="#catalogo" data-category="Calças"><span class="category-circle"><img loading="lazy" src="Encruza - Calca Marinheiro Branco - Feed.png" alt=""></span>Calças</a>
       <a class="category-tile" href="#catalogo" data-category="Orixás"><span class="category-circle"><img loading="lazy" src="Encruza - Oxala - Estudio - Campanha v2.png" alt=""></span>Orixás</a>
       <a class="category-tile" href="#catalogo" data-category="Entidades"><span class="category-circle"><img loading="lazy" src="Encruza - Pombagira Cigana - Feed.png" alt=""></span>Entidades</a>
+      <a class="category-tile" href="#catalogo" data-category="Ankara"><span class="category-circle"><img loading="lazy" src="ankara-categoria.jpg" alt=""></span>Ankara</a>
     </div>
   </section>
   <section id="catalogo" class="wrap">
     <div class="catalog-head">
       <h2>Escolha sua peça</h2>
       <a class="reset-category" href="#catalogo" data-category="" hidden>Ver todas as peças</a>
+      <label class="subcategory-filter" hidden>Subcategoria
+        <select id="subcategory"></select>
+      </label>
     </div>
     <div class="shelf-tools">
       <p id="results" role="status"></p>
@@ -651,6 +662,7 @@
       </label>
     </div>
     <div id="products" class="grid" role="region" aria-label="Vitrine de produtos"></div>
+    <a id="catalog-contact" class="catalog-contact" href="https://wa.me/5534992005211" hidden>Consultar modelos pelo WhatsApp</a>
     <p class="catalog-personalized">Não achou a estampa que procura? <a href="#terreiros">Peça uma camiseta personalizada</a>.</p>
   </section>
   <section id="terreiros" class="custom">
@@ -687,6 +699,7 @@
       <a href="#catalogo" data-category="Calças">Calças</a>
       <a href="#catalogo" data-category="Orixás">Orixás</a>
       <a href="#catalogo" data-category="Entidades">Entidades</a>
+      <a href="#catalogo" data-category="Ankara">Ankara</a>
       <a href="#terreiros">Para terreiros</a>
     </section>
     <section class="footer-group" aria-labelledby="footer-contact">
@@ -802,6 +815,28 @@
   ];
   const search = document.querySelector('#search');
   let category = '';
+  const subcategory = document.querySelector('#subcategory');
+  const catalogContact = document.querySelector('#catalog-contact');
+  const collections = {
+    'Orixás': [
+      ['Iemanjá',/iemanja/], ['Omolu',/omolu|obaluae/], ['Oxalá',/oxala/], ['Oxum',/oxum/]
+    ],
+    Entidades: [
+      ['Baianos',/baian/], ['Caboclos',/cabocl/], ['Exus',/exu|esu|marabo/],
+      ['Malandros',/ze pilintra|maria navalha/], ['Marinheiros',/marinheir/],
+      ['Pombagiras',/pombagira|maria padilha|maria quiteria/], ['Pretos-Velhos',/preto[ -]velho/]
+    ],
+    Ankara: [
+      ['Tribais',/tribal/], ['Geométricas',/geometr|circulo|espiral/],
+      ['Florais e folhagens',/floral|floresta/], ['Outras estampas',/roxo e preto|preto e dourado|multicolorido/]
+    ]
+  };
+  function selectCategory(next) {
+    category = next;
+    const groups = Object.hasOwn(collections,next) ? collections[next] : [];
+    subcategory.closest('label').hidden = !groups.length;
+    subcategory.replaceChildren(new Option('Todas',''), ...groups.map(([name]) => new Option(name,name)));
+  }
   const grid = document.querySelector('#products');
   const productSort = document.querySelector('#product-sort');
   const compareProducts = {
@@ -951,15 +986,23 @@
 
   function renderProducts() {
     const term = normalize(search.value);
+    const group = Object.hasOwn(collections,category) ? collections[category] : null;
+    const selectedGroup = group?.find(([name]) => name === subcategory.value);
     const visible = products.filter(product => {
-      const theme = product.name === 'Oxalá' ? 'Orixás' : 'Entidades';
-      return normalize(product.name).includes(term) && ['', product.type, theme].includes(category);
+      const name = normalize(product.name);
+      if (!name.includes(term)) return false;
+      if (!group) return !category || product.type === category;
+      if (product.type !== 'Camisetas') return false;
+      if (category === 'Ankara') return name.includes('ankara') && (!selectedGroup || selectedGroup[1].test(name));
+      return selectedGroup ? selectedGroup[1].test(name) : group.some(([,pattern]) => pattern.test(name));
     });
     const compare = compareProducts[productSort.value];
     if (compare) visible.sort(compare);
     results.textContent = visible.length
       ? visible.length + (visible.length === 1 ? ' peça' : ' peças')
-      : 'Nenhuma peça encontrada. Tente outro nome ou tipo.';
+      : 'Nenhuma peça cadastrada para esta seleção.';
+    catalogContact.hidden = visible.length > 0 || !category;
+    if (!catalogContact.hidden) catalogContact.href = whatsapp('Olá! Gostaria de ver os modelos de ' + (subcategory.value || category) + ' da Encruza.');
     grid.replaceChildren(...visible.map(product => {
       const card = document.createElement('button');
       card.type = 'button';
@@ -1000,6 +1043,7 @@
   }
 
   productSort.addEventListener('change',renderProducts);
+  subcategory.addEventListener('change',renderProducts);
 
   document.querySelector('#quote').href = whatsapp('Olá! Quero um orçamento de camisetas personalizadas para meu terreiro.\nNome da casa: \nQuantidade aproximada: \nIdeia da estampa: ');
   document.querySelector('#open-bag').addEventListener('click', () => {
@@ -1039,14 +1083,14 @@
   search.addEventListener('input',renderProducts);
   document.querySelector('#store-search').addEventListener('submit', event => {
     event.preventDefault();
-    category = '';
+    selectCategory('');
     renderProducts();
     document.querySelector('#catalogo').scrollIntoView();
   });
   document.querySelectorAll('[data-category]').forEach(link => {
     link.addEventListener('click', () => {
       search.value = '';
-      category = link.dataset.category;
+      selectCategory(link.dataset.category);
       renderProducts();
     });
   });
