@@ -523,6 +523,7 @@
   }
   .oversized-menu-trigger svg { flex:none; }
   #oversized-menu {
+    display:none;
     position:fixed; inset:var(--oversized-menu-top, 0px) 16px auto;
     width:min(calc(100% - 32px), 320px); margin:0 auto; padding:16px 24px;
     max-height:calc(100dvh - var(--oversized-menu-top, 0px) - 16px); overflow:auto;
@@ -530,6 +531,7 @@
     border-top:3px solid var(--cor-destaque); border-radius:0 0 8px 8px;
     box-shadow:0 16px 38px #0003;
   }
+  #oversized-menu:popover-open { display:block; }
   .oversized-menu-layout h2 { margin:0 0 8px; font-size:.85rem; text-transform:uppercase; color:var(--cor-destaque-hover); }
   .oversized-menu-layout a { display:flex; align-items:center; min-height:44px; text-decoration:none; }
   .oversized-menu-layout a:hover { text-decoration:underline; }
