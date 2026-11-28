@@ -628,6 +628,20 @@
   .category-page main > #terreiros,
   .category-page main > .about-store,
   .category-page main > .store-faq { display:none; }
+  .category-page .catalog-head:has(.category-feature-photo:not([hidden])) {
+    display:grid; grid-template-columns:minmax(0,240px) minmax(0,1fr); align-items:center;
+    column-gap:clamp(20px,5vw,64px); row-gap:10px;
+  }
+  .category-feature-photo {
+    grid-column:1; grid-row:1 / span 3; width:100%; aspect-ratio:4/5;
+    object-fit:cover; border-radius:8px;
+  }
+  .category-page .catalog-head .category-feature-photo:not([hidden]) ~ * { grid-column:2; }
+  @media(max-width:540px) {
+    .category-page .catalog-head:has(.category-feature-photo:not([hidden])) {
+      grid-template-columns:minmax(92px,34%) minmax(0,1fr); column-gap:16px;
+    }
+  }
   .about-store { padding-block:40px; }
   .about-store p { max-width:62ch; margin:12px 0 0; }
   .store-faq { padding-block:0 44px; }
@@ -752,6 +766,7 @@
   </section>
   <section id="catalogo" class="wrap">
     <div class="catalog-head">
+      <img id="category-feature-photo" class="category-feature-photo" alt="" width="240" height="300" hidden>
       <div>
         <h2 id="catalog-title">Escolha sua peça</h2>
         <p id="catalog-intro" class="catalog-intro">Cada estampa é feita com respeito a quem ela representa.</p>
@@ -1047,6 +1062,13 @@
     Ankara: 'Estampas de inspiração africana, com cores marcantes e motivos geométricos ou florais.'
   };
   const catalogIntro = document.querySelector('#catalog-intro');
+  const categoryPhoto = document.querySelector('#category-feature-photo');
+  const categoryPhotos = new Map(
+    [...document.querySelectorAll('.category-tile[data-category]')].map(tile => [
+      tile.dataset.category, tile.querySelector('img').getAttribute('src')
+    ])
+  );
+  categoryPhotos.set('Camisetas','Encruza - Cacurucaia Roxa - Feed.png');
   const catalogTitle = document.querySelector('#catalog-title');
   const defaultCatalogTitle = catalogTitle.textContent;
   const defaultCatalogIntro = catalogIntro.textContent;
@@ -1059,6 +1081,10 @@
     });
     catalogTitle.textContent = next === 'Camisetas' ? 'Camisas' : next || defaultCatalogTitle;
     catalogIntro.textContent = catalogIntros[next] || defaultCatalogIntro;
+    const photo = categoryPhotos.get(next);
+    categoryPhoto.hidden = !photo;
+    if (photo) categoryPhoto.src = photo;
+    else categoryPhoto.removeAttribute('src');
     const groups = Object.hasOwn(collections,next) ? collections[next] : [];
     subcategory.closest('label').hidden = !groups.length;
     subcategory.replaceChildren(new Option('Todas',''), ...groups.map(([name]) => new Option(name,name)));
