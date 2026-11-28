@@ -237,7 +237,7 @@
   .bag-head { display:flex; justify-content:space-between; align-items:center; }
   .bag-head h2 { font-size:1.18rem; }
   .bag-head .close { margin:0; }
-  .bag-notice { margin:12px 20px 0; padding:10px; color:#245b36; background:#edf6ee; font-size:.82rem; }
+  .bag-notice { margin:12px 20px 0; padding:10px; color:#681c1c; background:#f9edeb; font-size:.82rem; }
   .bag-notice:empty { display:none; }
   #bag-items { flex:1; overflow:auto; min-height:80px; padding:12px 20px; }
   #bag .cart-item { display:grid; grid-template-columns:64px 1fr auto; align-items:start; font-size:.82rem; }
@@ -379,7 +379,7 @@
   @media(hover:hover) and (prefers-reduced-motion:no-preference) {
     .category-tile:hover .category-circle { transform:scale(1.05); }
   }
-  :root { --buy:#126344; --buy-hover:#09482f; }
+  :root { --buy:#b80f0a; --buy-hover:#8f0b07; }
   #products .card .card-buy, #add-bag, #payment {
     background:var(--buy);
     color:#fff;
@@ -431,7 +431,7 @@
   .shipping-banner strong { font-weight:800; }
   .bag-total { margin-top:8px; padding-top:8px; border-top:1px solid var(--line); }
   .bag-total[hidden] { display:none; }
-  .shipping-reward { margin:10px 20px 0; padding:10px 12px; background:#edf6ee; color:#245b36; border-radius:5px; font-size:.83rem; }
+  .shipping-reward { margin:10px 20px 0; padding:10px 12px; background:#f9edeb; color:#681c1c; border-radius:5px; font-size:.83rem; }
   .shipping-reward progress { display:block; width:100%; height:6px; margin-top:7px; accent-color:var(--buy); }
   #shipping[hidden] { display:none; }
   #product { width:min(870px,100% - 24px); border-radius:14px; background:#fff; }
@@ -445,14 +445,14 @@
   .size-options { display:flex; flex-wrap:wrap; gap:8px; }
   #product .size-options label { margin:0; position:relative; }
   .size-options input { position:absolute; inset:0; margin:0; width:100%; height:100%; opacity:0; cursor:pointer; }
-  .size-options span { min-width:44px; min-height:44px; display:grid; place-items:center; border:1px solid #126344; border-radius:50%; font-size:.85rem; }
-  .size-options input:checked + span { background:#126344; color:#fff; }
+  .size-options span { min-width:44px; min-height:44px; display:grid; place-items:center; border:1px solid #b80f0a; border-radius:50%; font-size:.85rem; }
+  .size-options input:checked + span { background:#b80f0a; color:#fff; }
   .size-options input:focus-visible + span { outline:2px solid #181514; outline-offset:3px; }
   .size-guide { margin:0 0 16px; font-size:.82rem; }
-  .size-guide summary { cursor:pointer; color:#126344; width:fit-content; text-decoration:underline; }
+  .size-guide summary { cursor:pointer; color:#b80f0a; width:fit-content; text-decoration:underline; }
   #product .size-guide p { margin:7px 0 0; }
   #product #add-bag { min-height:52px; border-radius:8px; }
-  .product-delivery { margin:12px 0 0; padding:10px 12px; border-radius:6px; background:#f2f6f3; font-size:.8rem; }
+  .product-delivery { margin:12px 0 0; padding:10px 12px; border-radius:6px; background:#f9edeb; font-size:.8rem; }
   #product .detail .product-delivery { margin:12px 0 0; }
   #product .detail #product-description { font-size:.88rem; margin:14px 0 0; }
   #product-fit {
@@ -463,13 +463,110 @@
     background:#fff;
   }
   #product-fit:focus {
-    border-color:#126344;
-    outline:2px solid #a8c8ba;
+    border-color:#b80f0a;
+    outline:2px solid #dc625f;
     outline-offset:1px;
   }
   .footer-group .social-link { display:flex; align-items:center; gap:8px; min-height:32px; }
   .social-link svg { width:19px; height:19px; flex:none; }
   header .brand img { width:clamp(112px,15vw,175px); height:auto; border-radius:0; }
+  :root {
+    --cor-fundo-escuro:#1c1b1e;
+    --cor-fundo-vinho:#2a1214;
+    --cor-destaque:#b80f0a;
+    --cor-destaque-hover:#8f0b07;
+    --cor-texto:#1c1b1e;
+    --cor-texto-claro:#f5f0ea;
+    --cor-texto-suave:#6b6b70;
+    --cor-preco-antigo:#9a9aa0;
+    --cor-borda:#e5e3e0;
+    --fonte-titulo:Montserrat,system-ui,sans-serif;
+    --fonte-texto:Inter,system-ui,sans-serif;
+    --raio:6px;
+    --altura-botao:48px;
+    --red:var(--cor-destaque);
+    --red-dark:var(--cor-destaque-hover);
+    --buy:var(--cor-destaque);
+    --buy-hover:var(--cor-destaque-hover);
+    --line:var(--cor-borda);
+    --ink:var(--cor-texto);
+    --muted:var(--cor-texto-suave);
+  }
+  body { color:var(--cor-texto); font-family:var(--fonte-texto); }
+  h1,h2,.hero h1,.catalog-head h2,.footer-news h2 { font-family:var(--fonte-titulo); }
+  header,footer,.shipping-banner { background:var(--cor-fundo-escuro); color:var(--cor-texto-claro); }
+  header { border-color:#ffffff24; }
+  header .store-nav { color:var(--cor-texto-claro); gap:10px; }
+  header .store-nav a { display:inline-flex; align-items:center; padding:0 4px; min-height:44px; font-size:15px; font-weight:500; }
+  header .store-nav a:hover { color:var(--cor-texto-claro); }
+  header .store-nav a[href="#terreiros"] { background:var(--cor-destaque); padding-inline:12px; border-radius:var(--raio); }
+  header .store-nav a[href="#terreiros"]:hover { background:var(--cor-destaque-hover); }
+  #open-bag { border-color:#ffffff4d; }
+  .hero,.custom { background:var(--cor-fundo-vinho); color:var(--cor-texto-claro); }
+  .hero::before { background:linear-gradient(90deg,var(--cor-fundo-vinho) 22%,#2a1214ee 39%,#2a121440 69%,transparent 90%); }
+  .hero h1 { font-size:clamp(52px,7vw,80px); font-weight:800; }
+  .hero .hint { color:var(--cor-texto-claro); font:600 14px/1.4 var(--fonte-texto); letter-spacing:.1em; text-transform:uppercase; }
+  .hero-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:24px; }
+  .hero-actions .button { margin:0; }
+  .button,.store-search button,.ship-form button,#product #add-bag {
+    display:inline-flex; align-items:center; justify-content:center; min-height:var(--altura-botao);
+    border-radius:var(--raio); padding:0 24px; background:var(--cor-destaque);
+    color:var(--cor-texto-claro); font:600 15px/1.2 var(--fonte-texto); border:2px solid transparent;
+  }
+  .button:hover,.store-search button:hover,.ship-form button:hover,#product #add-bag:hover { background:var(--cor-destaque-hover); }
+  .button.button-secondary { background:transparent; border-color:currentColor; }
+  .button.button-secondary:hover { background:var(--cor-texto-claro); color:var(--cor-fundo-vinho); }
+  .bag-footer .checkout:disabled { opacity:.4; cursor:not-allowed; }
+  :focus-visible { outline:3px solid #dc625f; outline-offset:2px; }
+  header :focus-visible,footer :focus-visible,.hero :focus-visible,.custom :focus-visible { outline-color:var(--cor-texto-claro); }
+  #search,.footer-news input,#postal-code { min-height:var(--altura-botao); border-radius:var(--raio); }
+  #search { border-radius:var(--raio) 0 0 var(--raio); }
+  .store-search button { border-radius:0 var(--raio) var(--raio) 0; padding-inline:12px; }
+  .catalog-head h2 { font-size:40px; font-weight:800; }
+  #products { grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
+  #products img { aspect-ratio:4/5; object-fit:cover; }
+  #products .card strong { font:600 17px/1.35 var(--fonte-texto); }
+  #products .price,#product-price { color:var(--cor-texto); font:700 20px/1.3 var(--fonte-texto); }
+  #products .price del,#product-price del { color:var(--cor-preco-antigo); font:400 15px/1.3 var(--fonte-texto); }
+  #products .installments,.detail .installments { color:var(--cor-texto-suave); font:400 14px/1.4 var(--fonte-texto); }
+  #products .discount { background:var(--cor-destaque); }
+  #products .card .card-buy { min-height:44px; background:var(--cor-destaque); color:var(--cor-texto-claro); border-radius:var(--raio); font:600 15px/1.2 var(--fonte-texto); }
+  #products .card:hover .card-buy,#products .card:focus-visible .card-buy { background:var(--cor-destaque-hover); }
+  .mobile-buy { display:none; }
+  .bag-notice,.shipping-reward,.product-delivery { color:#681c1c; background:#f9edeb; }
+  .size-options span { border-color:var(--cor-destaque); }
+  .size-options input:checked + span { background:var(--cor-destaque); }
+  .size-guide summary { color:var(--cor-destaque-hover); }
+  #product-fit:focus { border-color:var(--cor-destaque); outline:3px solid #dc625f; outline-offset:2px; }
+  .custom h2 { font-size:clamp(32px,4vw,48px); }
+  .custom p { font-size:18px; }
+  .custom .wrap { grid-template-columns:minmax(0,1fr) minmax(0,400px); gap:24px 48px; }
+  .custom .wrap .button { margin-top:20px; }
+  .custom img { width:100%; aspect-ratio:4/3; object-fit:cover; object-position:center 45%; border-radius:var(--raio); }
+  footer .footer-group a { color:#f5f0eab3; font-size:15px; }
+  @media (min-width:761px) and (hover:hover) and (pointer:fine) {
+    #products .card .card-buy { opacity:0; transform:translateY(4px); }
+    #products .card:hover .card-buy,#products .card:focus-visible .card-buy { opacity:1; transform:none; }
+  }
+  @media(max-width:760px) {
+    .hero h1 { font-size:40px; }
+    .hero::before { background:linear-gradient(0deg,#2a1214 4%,#2a1214b5 48%,transparent 85%); }
+    .catalog-head h2 { font-size:28px; }
+    #products { grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
+    #products .card-media .card-buy { display:none; }
+    #products .card .mobile-buy { display:grid; place-items:center; position:static; margin:8px 0 0; }
+    .custom .wrap { display:grid; grid-template-columns:1fr; }
+    .button,.store-search button,.ship-form button { min-height:44px; padding-inline:12px; }
+    #search,.footer-news input,#postal-code { min-height:44px; }
+  }
+  @media(min-width:851px) and (max-width:1050px) {
+    header .wrap { grid-template-columns:auto minmax(0,1fr) auto; }
+    header .store-nav { grid-row:2; grid-column:1/-1; justify-content:safe center; }
+  }
+  @media(max-width:420px) {
+    #products .price { font-size:17px; }
+    #products .price del { font-size:12px; }
+  }
 </style>
 <meta name="robots" content="noindex, nofollow">
 </head>
@@ -505,7 +602,10 @@
     <div class="hero-copy">
       <span class="hint">Camisetas e calças de axé</span>
       <h1 id="hero-title">Vista a fé<br>que te move.</h1>
-      <a class="button" href="#catalogo" data-category="">Ver produtos</a>
+      <div class="hero-actions">
+        <a class="button" href="#catalogo" data-category="">Ver produtos</a>
+        <a class="button button-secondary" href="#terreiros">Para terreiros</a>
+      </div>
     </div>
     <img src="Encruza - Oversized Preta - Costas - Modelo Feminina.png" alt="Modelo de costas com camiseta oversized preta estampada, em uma passagem de concreto">
   </section>
@@ -535,9 +635,12 @@
   </section>
   <section id="terreiros" class="custom">
     <div class="wrap">
+      <div>
       <h2>Camisetas para seu terreiro</h2>
       <p>Personalize as peças da sua casa. Conte quais estampas vocês têm em mente e quantas camisetas precisam.</p>
       <a id="quote" class="button" href="https://wa.me/5534992005211">Pedir orçamento</a>
+      </div>
+      <img loading="lazy" src="Encruza - Cacurucaia Roxa - Feed.png" alt="Camiseta estampada da Encruza">
     </div>
   </section>
 </main>
@@ -592,7 +695,7 @@
     </div>
     <div class="footer-payment-methods" aria-label="Formas de pagamento previstas">
       
-      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#007d71" d="M12 1 23 12 12 23 1 12z"/><path d="m5 8 5 5a3 3 0 0 0 4 0l5-5M5 16l5-5a3 3 0 0 1 4 0l5 5" fill="none" stroke="white" stroke-width="1.3"/></svg>Pix</span>
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4e4e54" d="M12 1 23 12 12 23 1 12z"/><path d="m5 8 5 5a3 3 0 0 0 4 0l5-5M5 16l5-5a3 3 0 0 1 4 0l5 5" fill="none" stroke="white" stroke-width="1.3"/></svg>Pix</span>
       <span class="card-brand brand-visa">VISA</span>
       <span class="card-brand"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="12" r="7" fill="#eb001b"/><circle cx="15" cy="12" r="7" fill="#f79e1b"/><path d="M12 5.68a7 7 0 0 0 0 12.64 7 7 0 0 0 0-12.64" fill="#ff5f00"/></svg>Mastercard</span>
       <span class="card-brand brand-elo">Elo</span>
@@ -863,7 +966,9 @@
       const installments = document.createElement('span');
       installments.className = 'installments';
       installments.textContent = 'Até 3× sem juros';
-      card.append(media,title,price,installments);
+      const mobileBuy = buy.cloneNode(true);
+      mobileBuy.classList.add('mobile-buy');
+      card.append(media,title,price,installments,mobileBuy);
       card.addEventListener('click', () => openProduct(product));
       return card;
     }));
