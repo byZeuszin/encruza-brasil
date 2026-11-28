@@ -567,6 +567,24 @@
     #products .price { font-size:17px; }
     #products .price del { font-size:12px; }
   }
+  .browse .category-grid { grid-template-columns:repeat(4,minmax(0,136px)); }
+  #products .card > .price { align-items:baseline; }
+  #products .card > .price del { align-self:auto; padding-top:0; color:var(--cor-texto-suave); }
+  #products .price { font-size:19px; }
+  #products .product-photo { object-position:center 44%; }
+  #products .product-photo--wide { transform:scale(1.32); transform-origin:center 39%; }
+  #products .product-close { position:absolute; inset:0; opacity:0; transform:scale(1.65); transform-origin:center 44%; transition:opacity .2s ease; }
+  #products .card-buy { z-index:1; }
+  .hero-copy .hero-shipping { margin:14px 0 0; font-size:.88rem; color:var(--cor-texto-claro); }
+  footer .footer-brand .brand img { width:148px; height:auto; border-radius:0; }
+  .catalog-personalized { margin-top:30px; padding:18px 0; border-top:1px solid var(--cor-borda); color:var(--cor-texto-suave); }
+  .catalog-personalized a { color:var(--cor-destaque-hover); text-decoration:underline; text-underline-offset:3px; font-weight:650; }
+  .custom h2 { font-size:clamp(30px,3.8vw,42px); }
+  @media(hover:hover) and (pointer:fine) {
+    #products .card:hover .product-close,#products .card:focus-visible .product-close { opacity:1; }
+  }
+  @media(prefers-reduced-motion:reduce) { #products .product-close { transition:none; } }
+  @media(max-width:420px) { #products .price { font-size:16px; } }
 </style>
 <meta name="robots" content="noindex, nofollow">
 </head>
@@ -606,6 +624,7 @@
         <a class="button" href="#catalogo" data-category="">Ver produtos</a>
         <a class="button button-secondary" href="#terreiros">Para terreiros</a>
       </div>
+      <p class="hero-shipping">Frete grátis a partir de 4 camisetas</p>
     </div>
     <img src="Encruza - Oversized Preta - Costas - Modelo Feminina.png" alt="Modelo de costas com camiseta oversized preta estampada, em uma passagem de concreto">
   </section>
@@ -632,6 +651,7 @@
       </label>
     </div>
     <div id="products" class="grid" role="region" aria-label="Vitrine de produtos"></div>
+    <p class="catalog-personalized">Não achou a estampa que procura? <a href="#terreiros">Peça uma camiseta personalizada</a>.</p>
   </section>
   <section id="terreiros" class="custom">
     <div class="wrap">
@@ -658,7 +678,7 @@
   </section>
   <div class="wrap footer-grid">
     <section class="footer-group footer-brand" aria-label="Sobre a Encruza">
-      <a class="brand" href="#" aria-label="Encruza, início"><img src="encruza-logo.png" alt="Encruza" width="68" height="68"></a>
+      <a class="brand" href="#" aria-label="Encruza, início"><img src="encruzasite.png" alt="Encruza" width="2000" height="350"></a>
       <p>Camisetas e calças de axé e peças personalizadas para terreiros.</p>
     </section>
     <section class="footer-group" aria-labelledby="footer-categories">
@@ -691,7 +711,6 @@
   <div class="wrap footer-bottom">
     <div class="footer-identity">
       <strong>Encruza Brasil</strong>
-      <small>CNPJ a confirmar</small>
     </div>
     <div class="footer-payment-methods" aria-label="Formas de pagamento previstas">
       
@@ -700,7 +719,6 @@
       <span class="card-brand"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="12" r="7" fill="#eb001b"/><circle cx="15" cy="12" r="7" fill="#f79e1b"/><path d="M12 5.68a7 7 0 0 0 0 12.64 7 7 0 0 0 0-12.64" fill="#ff5f00"/></svg>Mastercard</span>
       <span class="card-brand brand-elo">Elo</span>
       <span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#0074a6" stroke-width="1.5"><path d="M2 8h4l3-2 3 1 3-1 3 2h4v7h-4l-4 4-4-1-4-3H2z"/><path d="m8 11 4-4m-2 5 2-1 5 4"/></svg>Mercado Pago</span>
-      <small>Em demonstração</small>
     </div>
   </div>
 </footer>
@@ -935,7 +953,7 @@
     const compare = compareProducts[productSort.value];
     if (compare) visible.sort(compare);
     results.textContent = visible.length
-      ? visible.length + (visible.length === 1 ? ' peça' : ' peças') + ' · preços de demonstração'
+      ? visible.length + (visible.length === 1 ? ' peça' : ' peças')
       : 'Nenhuma peça encontrada. Tente outro nome ou tipo.';
     grid.replaceChildren(...visible.map(product => {
       const card = document.createElement('button');
@@ -945,6 +963,8 @@
       photo.src = product.image;
       photo.alt = '';
       photo.loading = 'lazy';
+      photo.className = 'product-photo';
+      if (product.name === 'Zé Pilintra') photo.classList.add('product-photo--wide');
       const title = document.createElement('strong');
       title.textContent = product.name;
       const buy = document.createElement('span');
@@ -953,15 +973,11 @@
       card.setAttribute('aria-label', 'Comprar ' + product.name);
       const media = document.createElement('span');
       media.className = 'card-media';
-      media.append(photo,buy);
+      const closePhoto = photo.cloneNode();
+      closePhoto.className = 'product-close';
+      media.append(photo,closePhoto,buy);
       const price = document.createElement('span');
       price.className = 'price';
-      if (product.originalPrice) {
-        const discount = document.createElement('span');
-        discount.className = 'discount';
-        discount.textContent = '−' + Math.round((1 - product.price / product.originalPrice) * 100) + '%';
-        media.append(discount);
-      }
       showPrice(price, product);
       const installments = document.createElement('span');
       installments.className = 'installments';
