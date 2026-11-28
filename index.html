@@ -594,6 +594,10 @@
   #products .product-close { position:absolute; inset:0; opacity:0; transform:scale(1.65); transform-origin:center 44%; transition:opacity .2s ease; }
   #products .card-buy { z-index:1; }
   .hero-copy .hero-shipping { margin:14px 0 0; font-size:.88rem; color:var(--cor-texto-claro); }
+  .hero-copy .hero-intro { max-width:420px; margin:14px 0 0; }
+  .catalog-intro { margin:8px 0 0; color:var(--cor-texto-suave); }
+  .about-store { padding-block:40px; }
+  .about-store p { max-width:62ch; margin:12px 0 0; }
   footer .footer-brand .brand img { width:148px; height:auto; border-radius:0; }
   .catalog-personalized { margin-top:30px; padding:18px 0; border-top:1px solid var(--cor-borda); color:var(--cor-texto-suave); }
   .catalog-personalized a { color:var(--cor-destaque-hover); text-decoration:underline; text-underline-offset:3px; font-weight:650; }
@@ -677,13 +681,14 @@
 <main>
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-copy">
-      <span class="hint">Camisetas e calças de axé</span>
+      <span class="hint">Camisetas e calças de Umbanda e Kimbanda</span>
       <h1 id="hero-title">Vista a fé<br>que te move.</h1>
+      <p class="hero-intro">Estampas de Orixás e Entidades, feitas para quem leva a fé para além do terreiro.</p>
       <div class="hero-actions">
-        <a class="button" href="#catalogo" data-category="">Ver produtos</a>
-        <a class="button button-secondary" href="#terreiros">Fazer pedido para meu terreiro</a>
+        <a class="button" href="#catalogo" data-category="">Ver coleção</a>
+        <a class="button button-secondary" href="#terreiros">Quero para o meu terreiro</a>
       </div>
-      <p class="hero-shipping">Frete grátis a partir de 4 camisetas</p>
+      <p class="hero-shipping">Envio para todo o Brasil · <a href="trocas-e-devolucoes.html">Trocas e devoluções</a></p>
     </div>
     <img src="Encruza - Oversized Preta - Costas - Modelo Feminina.png" alt="Modelo de costas com camiseta oversized preta estampada, em uma passagem de concreto">
   </section>
@@ -698,7 +703,10 @@
   </section>
   <section id="catalogo" class="wrap">
     <div class="catalog-head">
-      <h2>Escolha sua peça</h2>
+      <div>
+        <h2>Escolha sua peça</h2>
+        <p id="catalog-intro" class="catalog-intro">Cada estampa é feita com respeito a quem ela representa.</p>
+      </div>
       <a class="reset-category" href="#catalogo" data-category="" hidden>Ver todas as peças</a>
       <label class="subcategory-filter" hidden>Subcategoria
         <select id="subcategory"></select>
@@ -729,35 +737,41 @@
   <section id="terreiros" class="custom">
     <div class="wrap">
       <div>
-      <h2>Camisetas para seu terreiro</h2>
-      <p>Personalize as camisetas com a identidade da sua casa.</p>
+      <h2>Sua casa inteira vestida com a mesma fé.</h2>
+      <p>Camisetas personalizadas para o seu terreiro, com uma estampa que representa sua casa nas giras, nas festas e nos encontros.</p>
+      <h3>Como funciona</h3>
       <ol class="terreiro-steps">
-        <li>Envie o nome do terreiro, a ideia e a quantidade aproximada.</li>
-        <li>Combine a arte, a quantidade mínima e o prazo no orçamento.</li>
-        <li>Confirme os detalhes para iniciar a produção.</li>
+        <li>Conte sua ideia e quantas camisetas você precisa.</li>
+        <li>A gente prepara a arte e apresenta o orçamento.</li>
+        <li>Você aprova a arte antes de a gente iniciar a produção.</li>
       </ol>
-      <a id="quote" class="button" href="https://wa.me/5534992005211">Pedir orçamento</a>
+      <p>Pedido mínimo e prazo sob consulta.</p>
+      <a id="quote" class="button" href="https://wa.me/5534992005211">Pedir orçamento no WhatsApp</a>
       </div>
       <img loading="lazy" src="Encruza - Cacurucaia Roxa - Feed.png" alt="Camiseta estampada da Encruza">
     </div>
+  </section>
+  <section class="wrap about-store" aria-labelledby="about-title">
+    <h2 id="about-title">Sobre a Encruza</h2>
+    <p>A Encruza cria roupas para quem leva a fé para a gira e para o dia a dia. Cada estampa é pensada com respeito aos Orixás e às Entidades que representa. Também criamos peças personalizadas para terreiros que querem vestir a identidade da sua casa.</p>
   </section>
 </main>
 <footer>
   <section class="wrap footer-news" aria-labelledby="newsletter-title">
     <div>
-      <h2 id="newsletter-title">Novidades da Encruza</h2>
-      <p>Receba avisos quando novas estampas entrarem no catálogo.</p>
+      <h2 id="newsletter-title">Seja o primeiro a vestir.</h2>
+      <p>Acompanhe o lançamento das novas estampas da Encruza.</p>
     </div>
     <form id="newsletter">
       <input type="email" autocomplete="email" aria-label="Seu e-mail" placeholder="Seu e-mail" required>
-      <button class="button" type="submit">Cadastrar</button>
+      <button class="button" type="submit">Quero receber</button>
     </form>
     <p id="newsletter-result" role="status"></p>
   </section>
   <div class="wrap footer-grid">
     <section class="footer-group footer-brand" aria-label="Sobre a Encruza">
       <a class="brand" href="#" aria-label="Encruza, início"><img src="encruzasite.png" alt="Encruza" width="2000" height="350"></a>
-      <p>Camisetas e calças de axé e peças personalizadas para terreiros.</p>
+      <p>Roupas de Umbanda e Kimbanda e peças personalizadas para terreiros, feitas com respeito à fé de quem veste.</p>
     </section>
     <section class="footer-group" aria-labelledby="footer-categories">
       <h2 id="footer-categories">Categorias</h2>
@@ -833,7 +847,7 @@
         <p id="size-guide-note"></p>
       </details>
       <button id="add-bag" class="button" type="button">Adicionar à sacola</button>
-      <p class="product-delivery">Frete de R$ 10 · grátis a partir de 4 camisetas</p>
+      <p class="product-delivery">Frete de R$ 10 · grátis a partir de 4 camisetas · <a href="trocas-e-devolucoes.html">Trocas e devoluções</a></p>
       <p id="product-description"></p>
     </div>
   </div>
@@ -858,7 +872,7 @@
   <p id="shipping-result" role="status"></p>
   <p id="bag-total" class="bag-subtotal bag-total" hidden><span>Total com frete</span><output></output></p>
   <button id="payment" type="button" class="button checkout" disabled>Finalizar compra</button>
-  <p id="payment-result" class="checkout-note" role="status">Informe o CEP e simule o frete para continuar. Checkout em demonstração.</p>
+  <p id="payment-result" class="checkout-note" role="status">Digite seu CEP para ver o frete. Checkout em demonstração.</p>
   </div>
 </dialog>
 <template id="bag-line">
@@ -888,8 +902,8 @@
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const shippingMessages = [
     shippingMessage.textContent,
-    'Grátis a partir de 4 camisetas',
-    'Até 3× sem juros no cartão'
+    'Frete grátis a partir de 4 camisetas',
+    'Pague no Pix ou em até 3× sem juros'
   ];
   let shippingIndex = 0;
   let shippingTimer;
@@ -936,8 +950,19 @@
       ['Florais e folhagens',/floral|floresta/], ['Outras estampas',/roxo e preto|preto e dourado|multicolorido/]
     ]
   };
+  const catalogIntros = {
+    Conjuntos: 'Camisa e calça para vestir juntas.',
+    Camisetas: 'Camisetas para o dia a dia e para a gira.',
+    'Calças': 'Calças para o terreiro e para o dia a dia.',
+    'Orixás': 'Estampas inspiradas nos Orixás e nos símbolos que os representam.',
+    Entidades: 'Estampas inspiradas nas Entidades e nos elementos que as identificam.',
+    Ankara: 'Estampas de inspiração africana, com cores marcantes e motivos geométricos ou florais.'
+  };
+  const catalogIntro = document.querySelector('#catalog-intro');
+  const defaultCatalogIntro = catalogIntro.textContent;
   function selectCategory(next) {
     category = next;
+    catalogIntro.textContent = catalogIntros[next] || defaultCatalogIntro;
     const groups = Object.hasOwn(collections,next) ? collections[next] : [];
     subcategory.closest('label').hidden = !groups.length;
     subcategory.replaceChildren(new Option('Todas',''), ...groups.map(([name]) => new Option(name,name)));
@@ -1095,7 +1120,7 @@
     const photo = document.querySelector('#product-image');
     photo.src = product.image;
     photo.alt = product.name + ' no corpo';
-    document.querySelector('#product-name').textContent = product.name;
+    document.querySelector('#product-name').textContent = productTitle(product);
     showPrice(document.querySelector('#product-price'), product);
     document.querySelector('#product-description').textContent = product.description;
     dialog.showModal();
@@ -1123,7 +1148,7 @@
       const {product,fit,size,quantity} = item;
       const row = bagLine.content.firstElementChild.cloneNode(true);
       row.querySelector('img').src = product.image;
-      row.querySelector('strong').textContent = product.name;
+      row.querySelector('strong').textContent = productTitle(product);
       row.querySelector('.item-size').textContent = fit + ' · Tamanho ' + size;
       row.querySelector('output').textContent = quantity;
       row.querySelector('.item-price').textContent = formatPrice(product.price * quantity);
@@ -1147,13 +1172,19 @@
     payment.hidden = bag.length === 0;
   }
 
+  function productTitle(product) {
+    return product.type === 'Camisetas' && !/^camis(?:eta|a)\b/i.test(product.name)
+      ? 'Camiseta ' + product.name
+      : product.name;
+  }
+
   function renderProducts() {
     const term = normalize(search.value);
     const group = Object.hasOwn(collections,category) ? collections[category] : null;
     const selectedGroup = group?.find(([name]) => name === subcategory.value);
     const visible = products.filter(product => {
       const name = normalize(product.name);
-      if (!name.includes(term)) return false;
+      if (!normalize(productTitle(product)).includes(term)) return false;
       if (!group) return !category || product.type === category;
       if (product.type !== 'Camisetas') return false;
       if (category === 'Ankara') return name.includes('ankara') && (!selectedGroup || selectedGroup[1].test(name));
@@ -1180,11 +1211,11 @@
       photo.className = 'product-photo';
       if (product.name === 'Zé Pilintra') photo.classList.add('product-photo--wide');
       const title = document.createElement('strong');
-      title.textContent = product.name;
+      title.textContent = productTitle(product);
       const buy = document.createElement('span');
       buy.className = 'card-buy';
-      buy.textContent = 'Comprar';
-      card.setAttribute('aria-label', 'Comprar ' + product.name);
+      buy.textContent = 'Escolher tamanho';
+      card.setAttribute('aria-label', 'Escolher tamanho de ' + productTitle(product));
       const media = document.createElement('span');
       media.className = 'card-media';
       const closePhoto = photo.cloneNode();
