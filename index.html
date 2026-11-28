@@ -515,8 +515,8 @@
   header .store-nav { color:var(--cor-texto-claro); gap:4px 10px; justify-content:center; }
   header .store-nav a { display:inline-flex; align-items:center; padding:0 4px; min-height:44px; font-size:15px; font-weight:500; }
   header .store-nav a:hover { color:var(--cor-texto-claro); }
-  header .store-nav a[href="#terreiros"] { background:var(--cor-destaque); padding-inline:12px; border-radius:var(--raio); }
-  header .store-nav a[href="#terreiros"]:hover { background:var(--cor-destaque-hover); }
+  header .store-nav a[href$="#terreiros"] { background:var(--cor-destaque); padding-inline:12px; border-radius:var(--raio); }
+  header .store-nav a[href$="#terreiros"]:hover { background:var(--cor-destaque-hover); }
   .oversized-menu-trigger {
     display:inline-flex; align-items:center; gap:7px; flex:none; min-height:44px;
     padding:0 4px; background:none; color:inherit; border:0; font:500 15px var(--fonte-texto); cursor:pointer;
@@ -624,7 +624,10 @@
   .catalog-intro { margin:8px 0 0; color:var(--cor-texto-suave); }
   .category-page .shipping-banner,
   .category-page main > .hero,
-  .category-page main > .browse { display:none; }
+  .category-page main > .browse,
+  .category-page main > #terreiros,
+  .category-page main > .about-store,
+  .category-page main > .store-faq { display:none; }
   .about-store { padding-block:40px; }
   .about-store p { max-width:62ch; margin:12px 0 0; }
   .store-faq { padding-block:0 44px; }
@@ -1047,9 +1050,13 @@
   const catalogTitle = document.querySelector('#catalog-title');
   const defaultCatalogTitle = catalogTitle.textContent;
   const defaultCatalogIntro = catalogIntro.textContent;
+  const personalizationLinks = document.querySelectorAll('a[href="#terreiros"]');
   function selectCategory(next) {
     category = next;
     document.body.classList.toggle('category-page',Boolean(next));
+    personalizationLinks.forEach(link => {
+      link.setAttribute('href',next ? './#terreiros' : '#terreiros');
+    });
     catalogTitle.textContent = next === 'Camisetas' ? 'Camisas' : next || defaultCatalogTitle;
     catalogIntro.textContent = catalogIntros[next] || defaultCatalogIntro;
     const groups = Object.hasOwn(collections,next) ? collections[next] : [];
