@@ -629,19 +629,27 @@
   .category-page main > #terreiros,
   .category-page main > .about-store,
   .category-page main > .store-faq { display:none; }
-  .category-page .catalog-head:has(.category-feature-photo:not([hidden])) {
-    display:grid; grid-template-columns:minmax(0,240px) minmax(0,1fr); align-items:center;
-    column-gap:clamp(20px,5vw,64px); row-gap:10px;
+  .category-page #catalogo { width:min(calc(100% - 32px), 1480px); }
+  .category-page .catalog-showcase { margin-top:20px; }
+  .category-page .catalog-showcase:has(.category-feature-photo:not([hidden])) {
+    display:grid; grid-template-columns:clamp(145px,17vw,260px) minmax(0,1fr);
+    align-items:start; gap:clamp(20px,4vw,64px);
   }
-  .category-feature-photo {
-    grid-column:1; grid-row:1 / span 3; width:100%; aspect-ratio:4/5;
-    object-fit:cover; border-radius:8px;
+  .category-feature-photo { width:100%; height:auto; aspect-ratio:2/5; object-fit:cover; border-radius:8px; }
+  .catalog-shelf { min-width:0; }
+  .category-page .catalog-shelf { max-width:1120px; width:100%; margin-inline:auto; }
+  .category-page #products { display:flex; flex-wrap:wrap; justify-content:center; }
+  .category-page #products .card { flex:0 0 min(calc((100% - 48px) / 3), 345px); min-width:0; }
+  .category-page .set-preview { margin-inline:auto; }
+  .category-page .catalog-shelf:has(#products:empty):has(.set-preview[hidden]) { align-self:center; text-align:center; }
+  .category-page .catalog-shelf:has(#products:empty) .shelf-tools { justify-content:center; }
+  .category-page .catalog-shelf:has(#products:empty) .sort-products { display:none; }
+  @media(max-width:900px) {
+    .category-page #products .card { flex-basis:min(calc((100% - 24px) / 2), 345px); }
   }
-  .category-page .catalog-head .category-feature-photo:not([hidden]) ~ * { grid-column:2; }
-  @media(max-width:540px) {
-    .category-page .catalog-head:has(.category-feature-photo:not([hidden])) {
-      grid-template-columns:minmax(92px,34%) minmax(0,1fr); column-gap:16px;
-    }
+  @media(max-width:640px) {
+    .category-page .catalog-showcase:has(.category-feature-photo:not([hidden])) { grid-template-columns:minmax(0,1fr); gap:16px; }
+    .category-feature-photo { width:clamp(100px,32vw,155px); aspect-ratio:3/5; }
   }
   .about-store { padding-block:40px; }
   .about-store p { max-width:62ch; margin:12px 0 0; }
@@ -769,7 +777,6 @@
   </section>
   <section id="catalogo" class="wrap">
     <div class="catalog-head">
-      <img id="category-feature-photo" class="category-feature-photo" alt="" width="240" height="300" hidden>
       <div>
         <h2 id="catalog-title">Escolha sua peça</h2>
         <p id="catalog-intro" class="catalog-intro">Cada estampa é feita com respeito a quem ela representa.</p>
@@ -779,6 +786,9 @@
         <select id="subcategory"></select>
       </label>
     </div>
+    <div class="catalog-showcase">
+    <img id="category-feature-photo" class="category-feature-photo" alt="" width="240" height="600" hidden>
+    <div class="catalog-shelf">
     <div class="shelf-tools">
       <p id="results" role="status"></p>
       <label class="sort-products"><span>Ordenar por</span>
@@ -799,6 +809,8 @@
       <a class="button" href="https://wa.me/5534992005211?text=Ol%C3%A1%21%20Quero%20consultar%20o%20valor%20do%20conjunto%20Marinheiro%20Branco.">Consultar valor do conjunto</a>
     </article>
     <a id="catalog-contact" class="catalog-contact" href="https://wa.me/5534992005211" hidden>Consultar modelos pelo WhatsApp</a>
+    </div>
+    </div>
     <p class="catalog-personalized">Não achou a estampa que procura? <a href="#terreiros">Peça uma camiseta personalizada</a>.</p>
   </section>
   <section id="terreiros" class="custom">
