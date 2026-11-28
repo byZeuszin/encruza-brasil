@@ -601,6 +601,17 @@
   .size-table caption { text-align:left; font-weight:700; margin-bottom:5px; }
   .size-table th,.size-table td { text-align:left; padding:5px 4px; border-bottom:1px solid var(--cor-borda); }
   .size-table thead { background:#f9edeb; }
+  .terreiro-steps { display:grid; gap:8px; margin:18px 0 0; padding-inline-start:22px; }
+  .terreiro-steps li { padding-inline-start:3px; }
+  .whatsapp-float {
+    position:fixed; right:16px; bottom:max(16px,env(safe-area-inset-bottom)); z-index:5;
+    display:grid; place-items:center; width:48px; height:48px; border-radius:50%;
+    background:var(--cor-fundo-escuro); color:var(--cor-texto-claro); border:1px solid #fff8;
+    box-shadow:0 4px 18px #0003;
+  }
+  .whatsapp-float:hover { background:var(--cor-destaque); }
+  .whatsapp-float svg { width:26px; height:26px; }
+  footer { padding-bottom:54px; }
 </style>
 <meta name="robots" content="noindex, nofollow">
 </head>
@@ -639,7 +650,7 @@
       <h1 id="hero-title">Vista a fé<br>que te move.</h1>
       <div class="hero-actions">
         <a class="button" href="#catalogo" data-category="">Ver produtos</a>
-        <a class="button button-secondary" href="#terreiros">Para terreiros</a>
+        <a class="button button-secondary" href="#terreiros">Fazer pedido para meu terreiro</a>
       </div>
       <p class="hero-shipping">Frete grátis a partir de 4 camisetas</p>
     </div>
@@ -688,7 +699,12 @@
     <div class="wrap">
       <div>
       <h2>Camisetas para seu terreiro</h2>
-      <p>Personalize as peças da sua casa. Conte quais estampas vocês têm em mente e quantas camisetas precisam.</p>
+      <p>Personalize as camisetas com a identidade da sua casa.</p>
+      <ol class="terreiro-steps">
+        <li>Envie o nome do terreiro, a ideia e a quantidade aproximada.</li>
+        <li>Combine a arte, a quantidade mínima e o prazo no orçamento.</li>
+        <li>Confirme os detalhes para iniciar a produção.</li>
+      </ol>
       <a id="quote" class="button" href="https://wa.me/5534992005211">Pedir orçamento</a>
       </div>
       <img loading="lazy" src="Encruza - Cacurucaia Roxa - Feed.png" alt="Camiseta estampada da Encruza">
@@ -699,7 +715,7 @@
   <section class="wrap footer-news" aria-labelledby="newsletter-title">
     <div>
       <h2 id="newsletter-title">Novidades da Encruza</h2>
-      <p>Receba novidades sobre estampas e coleções.</p>
+      <p>Receba avisos quando novas estampas entrarem no catálogo.</p>
     </div>
     <form id="newsletter">
       <input type="email" autocomplete="email" aria-label="Seu e-mail" placeholder="Seu e-mail" required>
@@ -759,6 +775,9 @@
     </div>
   </div>
 </footer>
+<a class="whatsapp-float" href="https://wa.me/5534992005211" aria-label="Falar com a Encruza pelo WhatsApp">
+  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.8a8.5 8.5 0 0 1-12.7 7.4L3 20.5l1.3-4.7A8.5 8.5 0 1 1 20.5 11.8Z"/><path d="M8.6 8.1c-.8.5-.5 2.5.9 4.1s3.4 2.6 4.4 2.4l1.1-1.3-2.1-1.1-.8.8c-1.1-.6-1.9-1.3-2.3-2.4l.7-.7-.9-2.1z"/></svg>
+</a>
 <dialog id="product" aria-labelledby="product-name">
   <form method="dialog"><button class="close">Fechar</button></form>
   <div class="detail">
@@ -1129,7 +1148,13 @@
   }
 
   productSort.addEventListener('change',renderProducts);
-  subcategory.addEventListener('change',renderProducts);
+  subcategory.addEventListener('change', () => {
+    const url = new URL(location.href);
+    if (subcategory.value) url.searchParams.set('subcategoria',subcategory.value);
+    else url.searchParams.delete('subcategoria');
+    history.replaceState(null,'',url);
+    renderProducts();
+  });
 
   document.querySelector('#quote').href = whatsapp('Olá! Quero um orçamento de camisetas personalizadas para meu terreiro.\nNome da casa: \nQuantidade aproximada: \nIdeia da estampa: ');
   document.querySelector('#open-bag').addEventListener('click', () => {
@@ -1169,16 +1194,40 @@
   search.addEventListener('input',renderProducts);
   document.querySelector('#store-search').addEventListener('submit', event => {
     event.preventDefault();
-    selectCategory('');
     renderProducts();
     document.querySelector('#catalogo').scrollIntoView();
   });
-  document.querySelectorAll('[data-category]').forEach(link => {
-    link.addEventListener('click', () => {
+  const categoryLinks = [...document.querySelectorAll('[data-category]')];
+  const validCategories = new Set(categoryLinks.map(link => link.dataset.category));
+  function readCatalogLocation() {
+    const params = new URLSearchParams(location.search);
+    const requested = params.get('categoria');
+    selectCategory(validCategories.has(requested) ? requested : '');
+    const requestedSubcategory = params.get('subcategoria');
+    if ([...subcategory.options].some(option => option.value === requestedSubcategory)) {
+      subcategory.value = requestedSubcategory;
+    }
+  }
+  categoryLinks.forEach(link => {
+    const url = new URL('#catalogo',location.href);
+    url.searchParams.delete('subcategoria');
+    if (link.dataset.category) url.searchParams.set('categoria',link.dataset.category);
+    else url.searchParams.delete('categoria');
+    link.href = url.href;
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (location.href !== link.href) history.pushState(null,'',link.href);
       search.value = '';
-      selectCategory(link.dataset.category);
+      readCatalogLocation();
       renderProducts();
+      document.querySelector('#catalogo').scrollIntoView();
     });
+  });
+  window.addEventListener('popstate', () => {
+    search.value = '';
+    readCatalogLocation();
+    renderProducts();
   });
   async function loadCatalog() {
     const endpoint = new URL('/rest/v1/catalog_products', catalogConfig.url);
@@ -1198,6 +1247,7 @@
   }
 
   renderBag();
+  readCatalogLocation();
   loadCatalog().catch(() => {}).finally(renderProducts);
 </script>
 </body>
