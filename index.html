@@ -501,8 +501,6 @@
   }
   .shipping-banner strong { font-weight:700; }
   .shipping-banner svg { flex:none; }
-  .shipping-toggle { width:32px; min-height:32px; color:inherit; background:none; border:0; cursor:pointer; }
-  .shipping-toggle:focus-visible { outline-color:var(--cor-texto-claro); }
   body > header { position:sticky; top:0; z-index:10; }
   #catalogo,#terreiros { scroll-margin-top:calc(var(--store-header-height, 0px) + 16px); }
   header { border-color:#ffffff24; }
@@ -635,7 +633,6 @@
     <circle cx="18.5" cy="18" r="2" fill="var(--cor-destaque)"/>
   </svg>
   <span id="shipping-message">Frete de R$ 10 para todo o Brasil</span>
-  <button class="shipping-toggle" type="button" aria-label="Pausar mensagens da faixa" hidden>Ⅱ</button>
 </div>
 <header>
   <div class="wrap">
@@ -874,7 +871,6 @@
   }).observe(storeHeader);
 
   const shippingMessage = document.querySelector('#shipping-message');
-  const shippingToggle = document.querySelector('.shipping-toggle');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const shippingMessages = [
     shippingMessage.textContent,
@@ -893,12 +889,8 @@
       if (shippingIndex === 1) message.textContent = text;
       shippingMessage.replaceChildren(message);
     }, 4000) : undefined;
-    shippingToggle.textContent = playing ? 'Ⅱ' : '▶';
-    shippingToggle.setAttribute('aria-label', playing ? 'Pausar mensagens da faixa' : 'Retomar mensagens da faixa');
   }
 
-  shippingToggle.hidden = false;
-  shippingToggle.addEventListener('click', () => setShippingRotation(!shippingTimer));
   reducedMotion.addEventListener('change', () => setShippingRotation(!reducedMotion.matches));
   setShippingRotation(!reducedMotion.matches);
 </script>
