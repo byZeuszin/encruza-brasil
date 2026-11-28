@@ -655,7 +655,12 @@
 </nav>
     <form id="store-search" class="store-search" role="search">
         <input id="search" type="search" placeholder="Buscar estampa" aria-label="Buscar produtos">
-        <button type="submit">Buscar</button>
+        <button type="submit" aria-label="Buscar produtos">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="10.5" cy="10.5" r="6.5"/>
+            <path d="m15.2 15.2 4.3 4.3"/>
+          </svg>
+        </button>
       </form>
     <button id="open-bag" class="bag-link" type="button" aria-label="Abrir sacola" aria-describedby="bag-count" aria-haspopup="dialog">
       <span class="bag-icon">
