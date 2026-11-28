@@ -345,7 +345,7 @@
   @media(max-width:540px) { .catalog-controls .store-search { max-width:none; } }
 
   header .wrap { grid-template-columns:auto minmax(0,1fr) clamp(245px,23vw,320px) auto; gap:clamp(10px,2vw,22px); }
-  header .store-nav { display:flex; overflow-x:auto; white-space:nowrap; gap:clamp(10px,1.4vw,18px); padding:7px 2px; background:transparent; color:#252527; border:0; scrollbar-width:thin; }
+  header .store-nav { display:flex; flex-wrap:wrap; align-items:center; white-space:nowrap; gap:clamp(10px,1.4vw,18px); padding:7px 2px; background:transparent; color:#252527; border:0; }
   header .store-nav a { flex:none; font-size:.8rem; }
   header .store-search { grid-area:auto; }
   header .store-search button { padding-inline:10px; font-size:.8rem; }
@@ -512,7 +512,7 @@
   body > header { position:sticky; top:0; z-index:10; }
   #catalogo,#terreiros { scroll-margin-top:calc(var(--store-header-height, 0px) + 16px); }
   header { border-color:#ffffff24; }
-  header .store-nav { color:var(--cor-texto-claro); gap:10px; }
+  header .store-nav { color:var(--cor-texto-claro); gap:4px 10px; justify-content:center; }
   header .store-nav a { display:inline-flex; align-items:center; padding:0 4px; min-height:44px; font-size:15px; font-weight:500; }
   header .store-nav a:hover { color:var(--cor-texto-claro); }
   header .store-nav a[href="#terreiros"] { background:var(--cor-destaque); padding-inline:12px; border-radius:var(--raio); }
@@ -524,17 +524,15 @@
   .oversized-menu-trigger svg { flex:none; }
   #oversized-menu {
     position:fixed; inset:var(--oversized-menu-top, 0px) 16px auto;
-    width:min(calc(100% - 32px), 760px); margin:0 auto; padding:clamp(20px,4vw,36px);
+    width:min(calc(100% - 32px), 320px); margin:0 auto; padding:16px 24px;
     max-height:calc(100dvh - var(--oversized-menu-top, 0px) - 16px); overflow:auto;
     background:#faf8f4; color:var(--cor-texto); border:1px solid var(--cor-borda);
     border-top:3px solid var(--cor-destaque); border-radius:0 0 8px 8px;
     box-shadow:0 16px 38px #0003;
   }
-  .oversized-menu-layout { display:grid; grid-template-columns:1fr 1fr; gap:16px 36px; }
   .oversized-menu-layout h2 { margin:0 0 8px; font-size:.85rem; text-transform:uppercase; color:var(--cor-destaque-hover); }
   .oversized-menu-layout a { display:flex; align-items:center; min-height:44px; text-decoration:none; }
   .oversized-menu-layout a:hover { text-decoration:underline; }
-  @media(max-width:420px) { .oversized-menu-layout { grid-template-columns:1fr; } }
   #open-bag { border:0; }
   .bag-icon { position:relative; display:inline-flex; }
   .bag-icon #bag-count {
@@ -603,7 +601,7 @@
     .button,.store-search button,.ship-form button { min-height:44px; padding-inline:12px; }
     #search,.footer-news input,#postal-code { min-height:44px; }
   }
-  @media(min-width:851px) and (max-width:1050px) {
+  @media(min-width:851px) and (max-width:1240px) {
     header .wrap { grid-template-columns:auto minmax(0,1fr) auto; }
     header .store-nav { grid-row:2; grid-column:1/-1; justify-content:safe center; }
   }
@@ -687,7 +685,7 @@
     <a href="#catalogo" data-category="Conjuntos">Conjuntos</a>
     <a href="#catalogo" data-category="Camisetas">Camisas</a>
     <button id="oversized-trigger" class="oversized-menu-trigger" type="button" popovertarget="oversized-menu">
-      Algodão Oversized
+      Algodão
       <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m2 4 4 4 4-4"/></svg>
     </button>
     <a href="#catalogo" data-category="Calças">Calças</a>
@@ -715,18 +713,10 @@
     </button>
   </div>
 </header>
-<nav id="oversized-menu" popover aria-label="Coleção Algodão Oversized">
+<nav id="oversized-menu" popover aria-label="Subcategorias de Algodão">
   <div class="oversized-menu-layout">
-    <div>
-      <h2>Coleção</h2>
-      <a href="algodao-oversized.html">Ver Algodão Oversized</a>
-    </div>
-    <div>
-      <h2>Por estampa</h2>
-      <a href="algodao-oversized.html?colecao=orixas">Orixás</a>
-      <a href="algodao-oversized.html?colecao=entidades">Entidades</a>
-      <a href="algodao-oversized.html?colecao=pombagiras">Pombagiras</a>
-    </div>
+    <h2>Algodão</h2>
+    <a href="algodao-oversized.html">Oversized</a>
   </div>
 </nav>
 <main>
