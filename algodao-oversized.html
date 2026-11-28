@@ -16,8 +16,8 @@
     header { background:#1c1b1e; color:#f5f0ea; }
     header .wrap { min-height:76px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
     header img { display:block; width:clamp(110px,24vw,180px); height:auto; }
-    .hero { background:#2a1214; color:#f5f0ea; padding-block:clamp(32px,6vw,72px); }
-    .hero a { font-size:.875rem; }
+    .collection-heading { padding-top:clamp(24px,4vw,44px); }
+    .collection-heading a { font-size:.875rem; }
     h1,h2 { font-family:Montserrat,Inter,sans-serif; line-height:1.13; }
     h1 { margin:12px 0; font-size:clamp(32px,6vw,64px); letter-spacing:-.04em; }
     h2 { font-size:clamp(24px,4vw,36px); margin:0 0 12px; }
@@ -44,12 +44,10 @@
     </div>
   </header>
   <main>
-    <section class="hero" aria-labelledby="collection-title">
-      <div class="wrap">
+    <section class="wrap collection-heading" aria-labelledby="collection-title">
         <a href="algodao-oversized.html">Algodão</a>
         <h1 id="collection-title">Oversized</h1>
         <p id="collection-intro">Camisetas de algodão com modelagem ampla e estampas inspiradas nos Orixás e nas Entidades.</p>
-      </div>
     </section>
     <div class="wrap">
       <nav class="collection-nav" aria-label="Estampas da coleção">

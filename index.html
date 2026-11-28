@@ -622,6 +622,9 @@
   .hero-copy .hero-shipping { margin:14px 0 0; font-size:.88rem; color:var(--cor-texto-claro); }
   .hero-copy .hero-intro { max-width:420px; margin:14px 0 0; }
   .catalog-intro { margin:8px 0 0; color:var(--cor-texto-suave); }
+  .category-page .shipping-banner,
+  .category-page main > .hero,
+  .category-page main > .browse { display:none; }
   .about-store { padding-block:40px; }
   .about-store p { max-width:62ch; margin:12px 0 0; }
   .store-faq { padding-block:0 44px; }
@@ -747,7 +750,7 @@
   <section id="catalogo" class="wrap">
     <div class="catalog-head">
       <div>
-        <h2>Escolha sua peça</h2>
+        <h2 id="catalog-title">Escolha sua peça</h2>
         <p id="catalog-intro" class="catalog-intro">Cada estampa é feita com respeito a quem ela representa.</p>
       </div>
       <a class="reset-category" href="#catalogo" data-category="" hidden>Ver todas as peças</a>
@@ -1041,9 +1044,13 @@
     Ankara: 'Estampas de inspiração africana, com cores marcantes e motivos geométricos ou florais.'
   };
   const catalogIntro = document.querySelector('#catalog-intro');
+  const catalogTitle = document.querySelector('#catalog-title');
+  const defaultCatalogTitle = catalogTitle.textContent;
   const defaultCatalogIntro = catalogIntro.textContent;
   function selectCategory(next) {
     category = next;
+    document.body.classList.toggle('category-page',Boolean(next));
+    catalogTitle.textContent = next === 'Camisetas' ? 'Camisas' : next || defaultCatalogTitle;
     catalogIntro.textContent = catalogIntros[next] || defaultCatalogIntro;
     const groups = Object.hasOwn(collections,next) ? collections[next] : [];
     subcategory.closest('label').hidden = !groups.length;
@@ -1395,7 +1402,8 @@
       search.value = '';
       readCatalogLocation();
       renderProducts();
-      document.querySelector('#catalogo').scrollIntoView();
+      if (category) window.scrollTo(0,0);
+      else document.querySelector('#catalogo').scrollIntoView();
     });
   });
   window.addEventListener('popstate', () => {
