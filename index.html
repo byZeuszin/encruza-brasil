@@ -597,6 +597,10 @@
   .set-photos img { display:block; width:100%; aspect-ratio:4/5; object-fit:cover; border-radius:6px; }
   .set-preview h3 { margin:12px 0 4px; }
   .set-preview .button { margin-top:12px; }
+  .size-table { width:100%; border-collapse:collapse; margin-top:10px; font-variant-numeric:tabular-nums; }
+  .size-table caption { text-align:left; font-weight:700; margin-bottom:5px; }
+  .size-table th,.size-table td { text-align:left; padding:5px 4px; border-bottom:1px solid var(--cor-borda); }
+  .size-table thead { background:#f9edeb; }
 </style>
 <meta name="robots" content="noindex, nofollow">
 </head>
@@ -772,7 +776,12 @@
         <legend>Tamanho</legend>
         <div class="size-options"></div>
       </fieldset>
-      <details class="size-guide"><summary>Guia de medidas</summary><p id="size-guide-copy"></p></details>
+      <details class="size-guide">
+        <summary>Guia de medidas</summary>
+        <p id="size-guide-copy"></p>
+        <table id="size-table" class="size-table"></table>
+        <p id="size-guide-note"></p>
+      </details>
       <button id="add-bag" class="button" type="button">Adicionar à sacola</button>
       <p class="product-delivery">Frete de R$ 10 · grátis a partir de 4 camisetas</p>
       <p id="product-description"></p>
@@ -865,6 +874,30 @@
   const bagDialog = document.querySelector('#bag');
   const bagItems = document.querySelector('#bag-items');
   const sizeGuide = dialog.querySelector('.size-guide');
+  const sizeTable = document.querySelector('#size-table');
+  const measurements = {
+    Camisetas: {
+      Masculina: [
+        ['PP',49,66,60], ['P',50,68,61], ['M',52,70,63], ['G',55,76,66],
+        ['GG',57,79,72], ['EXG',60,80,73], ['EXGG',62,84,75]
+      ],
+      Feminina: [
+        ['P',45,57,57], ['M',47,59,58], ['G',49,61,60], ['GG',53,63,61], ['EXG',55,65,62]
+      ],
+      Infantil: [
+        ['2',35,47,42], ['4',38,50,45], ['6',40,53,48], ['8',42,57,51],
+        ['10',44,60,54], ['12',46,64,57], ['14',48,66,60]
+      ]
+    },
+    Calças: {
+      Unissex: [['PP',105],['P',108],['M',111],['G',113],['GG',115],['XG',117],['G1',119],['G2',121]],
+      Infantil: [['4',69],['6',74],['8',79],['10',85],['12',90],['14',96]]
+    }
+  };
+  const measurementNotes = {
+    Masculina:'A ficha usa EXG e EXGG. Confirme a equivalência com os tamanhos XG e EXG da loja.',
+    Feminina:'A ficha usa EXG. Confirme a equivalência com o tamanho XG da loja.'
+  };
   const productFit = document.querySelector('#product-fit');
   const sizeOptions = dialog.querySelector('.size-options');
   const sizeCharts = {
@@ -934,6 +967,43 @@
       label.append(radio,text);
       return label;
     }));
+    renderSizeGuide();
+  }
+
+  function renderSizeGuide() {
+    const type = selectedProduct.type;
+    const fit = productFit.value;
+    const isShirt = type === 'Camisetas';
+    const caption = document.createElement('caption');
+    const model = fit === 'Feminina' ? 'Baby look' : fit;
+    caption.textContent = isShirt ? 'Camisa manga longa · ' + model + ' (cm)' : 'Calça com elástico · ' + model + ' (cm)';
+    sizeTable.replaceChildren(caption);
+    const headers = isShirt ? ['Tamanho','Largura','Altura','Manga'] : ['Tamanho','Comprimento total'];
+    const headings = sizeTable.createTHead().insertRow();
+    for (const title of headers) {
+      const cell = document.createElement('th');
+      cell.scope = 'col';
+      cell.textContent = title;
+      headings.append(cell);
+    }
+    const body = sizeTable.createTBody();
+    for (const [size,...values] of measurements[type][fit]) {
+      const row = body.insertRow();
+      const label = document.createElement('th');
+      label.scope = 'row';
+      label.textContent = size;
+      row.append(label);
+      for (const value of values) row.insertCell().textContent = value;
+    }
+    document.querySelector('#size-guide-copy').textContent = isShirt
+      ? 'Compare com uma peça estendida. Estas medidas são da ficha de manga longa. Para manga curta, confirme as medidas com a Encruza.'
+      : 'Compare o comprimento com uma calça estendida, do cós até a barra.';
+    const notes = [];
+    if (isShirt && fit !== 'Infantil') notes.push('As medidas podem variar até 2 cm.');
+    if (isShirt && measurementNotes[fit]) notes.push(measurementNotes[fit]);
+    const note = document.querySelector('#size-guide-note');
+    note.textContent = notes.join(' ');
+    note.hidden = !notes.length;
   }
   productFit.addEventListener('change',renderSizes);
 
@@ -942,9 +1012,6 @@
     productFit.replaceChildren(...Object.keys(sizeCharts[product.type]).map(fit => new Option(fit,fit)));
     renderSizes();
     sizeGuide.open = false;
-    document.querySelector('#size-guide-copy').textContent = product.type === 'Calças'
-      ? 'Em uma calça que veste bem, meça a largura da cintura com a peça estendida e o comprimento do cós à barra. Confirme as medidas com a Encruza.'
-      : 'Em uma camiseta que veste bem, meça de axila a axila e do ponto mais alto do ombro até a barra. Confirme as medidas com a Encruza.';
     const photo = document.querySelector('#product-image');
     photo.src = product.image;
     photo.alt = product.name + ' no corpo';
