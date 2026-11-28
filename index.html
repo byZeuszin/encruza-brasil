@@ -427,8 +427,6 @@
   .footer-payment-methods .card-brand { min-height:26px; justify-content:center; font-weight:800; }
   .footer-payment-methods .brand-visa { color:#1434cb; font-style:italic; }
   .footer-payment-methods .brand-elo { color:#161616; letter-spacing:-.045em; }
-  .shipping-banner { margin:0; padding:8px 16px; text-align:center; background:#252527; color:#fff; font-size:.84rem; }
-  .shipping-banner strong { font-weight:800; }
   .bag-total { margin-top:8px; padding-top:8px; border-top:1px solid var(--line); }
   .bag-total[hidden] { display:none; }
   .shipping-reward { margin:10px 20px 0; padding:10px 12px; background:#f9edeb; color:#681c1c; border-radius:5px; font-size:.83rem; }
@@ -494,7 +492,19 @@
   }
   body { color:var(--cor-texto); font-family:var(--fonte-texto); }
   h1,h2,.hero h1,.catalog-head h2,.footer-news h2 { font-family:var(--fonte-titulo); }
-  header,footer,.shipping-banner { background:var(--cor-fundo-escuro); color:var(--cor-texto-claro); }
+  header,footer { background:var(--cor-fundo-escuro); color:var(--cor-texto-claro); }
+  .shipping-banner {
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    min-height:40px; padding-inline:8px; text-align:center;
+    background:var(--cor-destaque); color:var(--cor-texto-claro);
+    font-size:14px; font-weight:500; letter-spacing:.01em;
+  }
+  .shipping-banner strong { font-weight:700; }
+  .shipping-banner svg { flex:none; }
+  .shipping-toggle { width:32px; min-height:32px; color:inherit; background:none; border:0; cursor:pointer; }
+  .shipping-toggle:focus-visible { outline-color:var(--cor-texto-claro); }
+  body > header { position:sticky; top:0; z-index:10; }
+  #catalogo,#terreiros { scroll-margin-top:calc(var(--store-header-height, 0px) + 16px); }
   header { border-color:#ffffff24; }
   header .store-nav { color:var(--cor-texto-claro); gap:10px; }
   header .store-nav a { display:inline-flex; align-items:center; padding:0 4px; min-height:44px; font-size:15px; font-weight:500; }
@@ -522,6 +532,8 @@
   #search,.footer-news input,#postal-code { min-height:var(--altura-botao); border-radius:var(--raio); }
   #search { border-radius:var(--raio) 0 0 var(--raio); }
   .store-search button { border-radius:0 var(--raio) var(--raio) 0; padding-inline:12px; }
+  header .store-search button { background:var(--cor-fundo-escuro); border:1px solid #f5f0ea80; }
+  header .store-search button:hover { background:var(--cor-texto-claro); color:var(--cor-fundo-escuro); }
   .catalog-head h2 { font-size:40px; font-weight:800; }
   #products { grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
   #products img { aspect-ratio:4/5; object-fit:cover; }
@@ -616,7 +628,15 @@
 <meta name="robots" content="noindex, nofollow">
 </head>
 <body>
-<p class="shipping-banner">Frete de <strong>R$ 10</strong> para todo o Brasil · <strong>Grátis a partir de 4 camisetas</strong></p>
+<div class="shipping-banner">
+  <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 5h12v12H3zm12 4h4l3 4v4h-7"/>
+    <circle cx="7.5" cy="18" r="2" fill="var(--cor-destaque)"/>
+    <circle cx="18.5" cy="18" r="2" fill="var(--cor-destaque)"/>
+  </svg>
+  <span id="shipping-message">Frete de R$ 10 para todo o Brasil</span>
+  <button class="shipping-toggle" type="button" aria-label="Pausar mensagens da faixa" hidden>Ⅱ</button>
+</div>
 <header>
   <div class="wrap">
     <a class="brand" href="#" aria-label="Encruza, início"><img src="encruzasite.png" alt="Encruza" width="2000" height="350"></a>
@@ -847,6 +867,41 @@
   </div>
 </template>
 <script src="catalog-config.js"></script>
+<script>
+  const storeHeader = document.querySelector('body > header');
+  new ResizeObserver(() => {
+    document.documentElement.style.setProperty('--store-header-height', storeHeader.offsetHeight + 'px');
+  }).observe(storeHeader);
+
+  const shippingMessage = document.querySelector('#shipping-message');
+  const shippingToggle = document.querySelector('.shipping-toggle');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const shippingMessages = [
+    shippingMessage.textContent,
+    'Grátis a partir de 4 camisetas',
+    'Até 3× sem juros no cartão'
+  ];
+  let shippingIndex = 0;
+  let shippingTimer;
+
+  function setShippingRotation(playing) {
+    clearInterval(shippingTimer);
+    shippingTimer = playing ? setInterval(() => {
+      shippingIndex = (shippingIndex + 1) % shippingMessages.length;
+      const text = shippingMessages[shippingIndex];
+      const message = shippingIndex === 1 ? document.createElement('strong') : document.createTextNode(text);
+      if (shippingIndex === 1) message.textContent = text;
+      shippingMessage.replaceChildren(message);
+    }, 4000) : undefined;
+    shippingToggle.textContent = playing ? 'Ⅱ' : '▶';
+    shippingToggle.setAttribute('aria-label', playing ? 'Pausar mensagens da faixa' : 'Retomar mensagens da faixa');
+  }
+
+  shippingToggle.hidden = false;
+  shippingToggle.addEventListener('click', () => setShippingRotation(!shippingTimer));
+  reducedMotion.addEventListener('change', () => setShippingRotation(!reducedMotion.matches));
+  setShippingRotation(!reducedMotion.matches);
+</script>
 <script>
   let products = [
     { name:'Calça Marinheiro Branco', type:'Calças', image:'Encruza - Calca Marinheiro Branco - Feed.png', description:'Calça branca com faixas laterais em azul e dourado. Ondas, cordas e âncoras estampam as duas pernas.' },
