@@ -591,6 +591,12 @@
   .subcategory-filter select { max-width:100%; font:inherit; border-radius:6px; }
   .reset-category { margin-inline-end:14px; }
   .catalog-contact { color:var(--cor-destaque-hover); text-decoration:underline; }
+  .set-preview { max-width:540px; margin:8px 0 24px; }
+  .set-preview[hidden] { display:none; }
+  .set-photos { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .set-photos img { display:block; width:100%; aspect-ratio:4/5; object-fit:cover; border-radius:6px; }
+  .set-preview h3 { margin:12px 0 4px; }
+  .set-preview .button { margin-top:12px; }
 </style>
 <meta name="robots" content="noindex, nofollow">
 </head>
@@ -601,7 +607,7 @@
     <a class="brand" href="#" aria-label="Encruza, início"><img src="encruzasite.png" alt="Encruza" width="2000" height="350"></a>
     <nav class="store-nav" aria-label="Categorias da loja">
     <a href="#catalogo" data-category="">Todas as peças</a>
-    <a href="#catalogo" data-category="Camisetas">Camisetas</a>
+    <a href="#catalogo" data-category="Conjuntos">Conjuntos</a>
     <a href="#catalogo" data-category="Calças">Calças</a>
     <a href="#catalogo" data-category="Orixás">Orixás</a>
     <a href="#catalogo" data-category="Entidades">Entidades</a>
@@ -637,7 +643,7 @@
   </section>
   <section class="browse wrap" aria-label="Categorias">
     <div class="category-grid">
-      <a class="category-tile" href="#catalogo" data-category="Camisetas"><span class="category-circle"><img loading="lazy" src="Encruza - Cacurucaia Roxa - Feed.png" alt=""></span>Camisetas</a>
+      <a class="category-tile" href="#catalogo" data-category="Conjuntos"><span class="category-circle"><img loading="lazy" src="Encruza - Marinheiro Branco - Campanha v2.png" alt=""></span>Conjuntos</a>
       <a class="category-tile" href="#catalogo" data-category="Calças"><span class="category-circle"><img loading="lazy" src="Encruza - Calca Marinheiro Branco - Feed.png" alt=""></span>Calças</a>
       <a class="category-tile" href="#catalogo" data-category="Orixás"><span class="category-circle"><img loading="lazy" src="Encruza - Oxala - Estudio - Campanha v2.png" alt=""></span>Orixás</a>
       <a class="category-tile" href="#catalogo" data-category="Entidades"><span class="category-circle"><img loading="lazy" src="Encruza - Pombagira Cigana - Feed.png" alt=""></span>Entidades</a>
@@ -662,6 +668,15 @@
       </label>
     </div>
     <div id="products" class="grid" role="region" aria-label="Vitrine de produtos"></div>
+    <article id="marinheiro-set" class="set-preview" hidden>
+      <div class="set-photos">
+        <img loading="lazy" src="Encruza - Marinheiro Branco - Campanha v2.png" alt="Camisa Marinheiro Branco">
+        <img loading="lazy" src="Encruza - Calca Marinheiro Branco - Feed.png" alt="Calça Marinheiro Branco">
+      </div>
+      <h3>Conjunto Marinheiro Branco</h3>
+      <p>Camisa e calça Marinheiro Branco.</p>
+      <a class="button" href="https://wa.me/5534992005211?text=Ol%C3%A1%21%20Quero%20consultar%20o%20valor%20do%20conjunto%20Marinheiro%20Branco.">Consultar valor do conjunto</a>
+    </article>
     <a id="catalog-contact" class="catalog-contact" href="https://wa.me/5534992005211" hidden>Consultar modelos pelo WhatsApp</a>
     <p class="catalog-personalized">Não achou a estampa que procura? <a href="#terreiros">Peça uma camiseta personalizada</a>.</p>
   </section>
@@ -695,7 +710,7 @@
     </section>
     <section class="footer-group" aria-labelledby="footer-categories">
       <h2 id="footer-categories">Categorias</h2>
-      <a href="#catalogo" data-category="Camisetas">Camisetas</a>
+      <a href="#catalogo" data-category="Conjuntos">Conjuntos</a>
       <a href="#catalogo" data-category="Calças">Calças</a>
       <a href="#catalogo" data-category="Orixás">Orixás</a>
       <a href="#catalogo" data-category="Entidades">Entidades</a>
@@ -817,6 +832,7 @@
   let category = '';
   const subcategory = document.querySelector('#subcategory');
   const catalogContact = document.querySelector('#catalog-contact');
+  const marinheiroSet = document.querySelector('#marinheiro-set');
   const collections = {
     'Orixás': [
       ['Iemanjá',/iemanja/], ['Omolu',/omolu|obaluae/], ['Oxalá',/oxala/], ['Oxum',/oxum/]
@@ -998,10 +1014,13 @@
     });
     const compare = compareProducts[productSort.value];
     if (compare) visible.sort(compare);
-    results.textContent = visible.length
+    const showSet = category === 'Conjuntos' && 'conjunto marinheiro branco camisa calca'.includes(term)
+      && ['Marinheiro Branco','Calça Marinheiro Branco'].every(name => products.some(product => product.name === name));
+    marinheiroSet.hidden = !showSet;
+    results.textContent = showSet ? '1 conjunto' : visible.length
       ? visible.length + (visible.length === 1 ? ' peça' : ' peças')
       : 'Nenhuma peça cadastrada para esta seleção.';
-    catalogContact.hidden = visible.length > 0 || !category;
+    catalogContact.hidden = showSet || visible.length > 0 || !category;
     if (!catalogContact.hidden) catalogContact.href = whatsapp('Olá! Gostaria de ver os modelos de ' + (subcategory.value || category) + ' da Encruza.');
     grid.replaceChildren(...visible.map(product => {
       const card = document.createElement('button');
